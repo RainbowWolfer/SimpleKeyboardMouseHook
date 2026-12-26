@@ -9,7 +9,7 @@
 		<RootNamespace>KeyboardMouseHook</RootNamespace>
 		<ApplicationIcon>AppIcon.ico</ApplicationIcon>
 
-		<Version>1.1.0</Version>
+		<Version>1.2.0</Version>
 		<Company>RainbowWolfer</Company>
 		<Authors>RainbowWolfer</Authors>
 		<Product>Simple Keyboard Mouse Hook</Product>
@@ -26,6 +26,10 @@
 	<ItemGroup>
 		<None Remove="AppIcon.ico" />
 		<None Remove="AppIcon.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="SimpleKeyboardMouseHook.Tests" />
 	</ItemGroup>
 
 	<ItemGroup>

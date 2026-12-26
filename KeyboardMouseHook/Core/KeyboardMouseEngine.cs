@@ -9,17 +9,51 @@ using static KeyboardMouseHook.Core.NativeMethods;
 
 namespace KeyboardMouseHook.Core;
 
-internal sealed class KeyboardMouseEngine : IDisposable {
-	private const double AccelerationDurationSeconds = 0.45;
-	private const double DiagonalNormalizer = 0.7071067811865476;
-	private const int WheelDelta = 120;
+internal interface IMouseInputSink {
+	bool TryGetCursorPos(out int x, out int y);
+	void SetCursorPos(int x, int y);
+	void SendMouseFlag(uint flags, uint mouseData = 0);
+	bool IsKeyPhysicallyDown(int vk);
+}
 
-	private readonly Dispatcher dispatcher;
-	private readonly DispatcherTimer tickTimer;
-	private readonly LowLevelKeyboardProc hookProc;
+internal sealed class Win32MouseInputSink : IMouseInputSink {
+	public static readonly Win32MouseInputSink Instance = new();
+
+	public bool TryGetCursorPos(out int x, out int y) {
+		if (GetCursorPos(out POINT pt)) {
+			x = pt.X;
+			y = pt.Y;
+			return true;
+		}
+		x = 0;
+		y = 0;
+		return false;
+	}
+
+	public void SetCursorPos(int x, int y) {
+		NativeMethods.SetCursorPos(x, y);
+	}
+
+	public void SendMouseFlag(uint flags, uint mouseData = 0) {
+		NativeMethods.SendMouseFlag(flags, mouseData);
+	}
+
+	public bool IsKeyPhysicallyDown(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+}
+
+internal sealed class KeyboardMouseEngine : IDisposable {
+	internal const double AccelerationDurationSeconds = 0.45;
+	internal const double DiagonalNormalizer = 0.7071067811865476;
+	internal const int WheelDelta = 120;
+
+	private readonly Dispatcher? dispatcher;
+	private readonly DispatcherTimer? tickTimer;
+	private readonly IMouseInputSink sink;
+	private readonly LowLevelKeyboardProc? hookProc;
 	private readonly HashSet<int> pressedKeys = [];
 	private readonly List<int> staleKeysBuffer = [];
 	private readonly Stopwatch frameStopwatch = new();
+	private readonly bool hookInstalled;
 
 	private IntPtr hookId;
 	private AppSettings settings;
@@ -27,6 +61,8 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 	private bool isDisposed;
 
 	private bool lastAltF3;
+	private bool lastFDown;
+	private bool dragLocked;
 	private bool leftButtonDown;
 	private bool rightButtonDown;
 	private bool middleButtonDown;
@@ -39,6 +75,10 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 	private long lastScrollTick;
 
 	public event EventHandler? ToggleRequested;
+
+	internal bool IsDragLocked => dragLocked;
+	internal bool IsLeftButtonDown => leftButtonDown;
+	internal HashSet<int> PressedKeysForTest => pressedKeys;
 
 	public bool IsActive {
 		get => isActive;
@@ -53,29 +93,46 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 				moveHoldSeconds = 0;
 				accumX = 0;
 				accumY = 0;
-				tickTimer.Start();
+				tickTimer?.Start();
 			} else {
-				tickTimer.Stop();
+				tickTimer?.Stop();
 				frameStopwatch.Stop();
 				ResetInputState();
 			}
 		}
 	}
 
-	public KeyboardMouseEngine(Dispatcher dispatcher, AppSettings settings) {
+	public KeyboardMouseEngine(Dispatcher dispatcher, AppSettings settings)
+		: this(dispatcher, settings, Win32MouseInputSink.Instance, installSystemHook: true) {
+	}
+
+	internal KeyboardMouseEngine(Dispatcher? dispatcher, AppSettings settings, IMouseInputSink sink, bool installSystemHook) {
 		this.dispatcher = dispatcher;
 		this.settings = settings;
+		this.sink = sink;
+		hookInstalled = installSystemHook;
 
-		tickTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(8), DispatcherPriority.Send, OnTick, dispatcher);
-		tickTimer.Stop();
+		if (dispatcher is not null) {
+			tickTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(8), DispatcherPriority.Send, OnTick, dispatcher);
+			tickTimer.Stop();
+		}
 
-		hookProc = HookCallback;
-		hookId = InstallHook(hookProc);
-		SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
+		if (installSystemHook) {
+			hookProc = HookCallback;
+			hookId = InstallHook(hookProc);
+			SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
+		}
 	}
 
 	public void UpdateSettings(AppSettings updated) {
 		settings = updated;
+		if (!settings.EnableDragLock && dragLocked) {
+			dragLocked = false;
+			if (leftButtonDown && !pressedKeys.Contains(VK_SPACE)) {
+				sink.SendMouseFlag(MOUSEEVENTF_LEFTUP);
+				leftButtonDown = false;
+			}
+		}
 	}
 
 	public void Dispose() {
@@ -84,8 +141,10 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 		}
 		isDisposed = true;
 
-		SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
-		tickTimer.Stop();
+		if (hookInstalled) {
+			SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
+		}
+		tickTimer?.Stop();
 		frameStopwatch.Stop();
 		ResetInputState();
 
@@ -97,11 +156,17 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 
 	private void SystemEvents_SessionSwitch(object sender, SessionSwitchEventArgs e) {
 		if (e.Reason is SessionSwitchReason.SessionLock or SessionSwitchReason.ConsoleDisconnect or SessionSwitchReason.RemoteDisconnect) {
-			_ = dispatcher.BeginInvoke(ResetInputState);
+			if (dispatcher is not null) {
+				_ = dispatcher.BeginInvoke(ResetInputState);
+			} else {
+				ResetInputState();
+			}
 		}
 	}
 
-	private void ResetInputState() {
+	internal void ResetInputState() {
+		dragLocked = false;
+		lastFDown = false;
 		ReleaseMouseButtons();
 		pressedKeys.Clear();
 		moveHoldSeconds = 0;
@@ -112,28 +177,28 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 
 	private void ReleaseMouseButtons() {
 		if (leftButtonDown) {
-			SendMouseFlag(MOUSEEVENTF_LEFTUP);
+			sink.SendMouseFlag(MOUSEEVENTF_LEFTUP);
 			leftButtonDown = false;
 		}
 		if (rightButtonDown) {
-			SendMouseFlag(MOUSEEVENTF_RIGHTUP);
+			sink.SendMouseFlag(MOUSEEVENTF_RIGHTUP);
 			rightButtonDown = false;
 		}
 		if (middleButtonDown) {
-			SendMouseFlag(MOUSEEVENTF_MIDDLEUP);
+			sink.SendMouseFlag(MOUSEEVENTF_MIDDLEUP);
 			middleButtonDown = false;
 		}
 		if (xButton1Down) {
-			SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
+			sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
 			xButton1Down = false;
 		}
 		if (xButton2Down) {
-			SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
+			sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
 			xButton2Down = false;
 		}
 	}
 
-	private void ReconcileStuckKeys() {
+	internal void ReconcileStuckKeys() {
 		if (pressedKeys.Count == 0) {
 			return;
 		}
@@ -144,7 +209,7 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 			if (settings.BlockKeyboard && ShouldBlockKey(vk)) {
 				continue;
 			}
-			if ((GetAsyncKeyState(vk) & 0x8000) == 0) {
+			if (!sink.IsKeyPhysicallyDown(vk)) {
 				staleKeysBuffer.Add(vk);
 			}
 		}
@@ -156,7 +221,7 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 
 	private void OnTick(object? sender, EventArgs e) {
 		if (!isActive) {
-			tickTimer.Stop();
+			tickTimer?.Stop();
 			return;
 		}
 
@@ -164,6 +229,14 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 		frameStopwatch.Restart();
 		if (dt > 0.05) {
 			dt = 0.05;
+		}
+
+		ProcessFrame(dt, Environment.TickCount64);
+	}
+
+	internal void ProcessFrame(double dt, long nowTickMs) {
+		if (!isActive) {
+			return;
 		}
 
 		ReconcileStuckKeys();
@@ -179,7 +252,7 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 			moveHoldSeconds = 0;
 			accumX = 0;
 			accumY = 0;
-			HandleScroll(w, a, s, d);
+			HandleScroll(w, a, s, d, nowTickMs);
 		} else {
 			HandleCursorMovement(w, a, s, d, ctrl, dt);
 		}
@@ -187,28 +260,29 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 		HandleMouseButtons(ctrl, shift);
 	}
 
-	private void HandleScroll(bool w, bool a, bool s, bool d) {
+	private void HandleScroll(bool w, bool a, bool s, bool d, long nowTickMs) {
 		if (!w && !a && !s && !d) {
 			return;
 		}
 
-		long now = Environment.TickCount64;
-		if (now - lastScrollTick < settings.ScrollIntervalMs) {
+		if (nowTickMs - lastScrollTick < settings.ScrollIntervalMs) {
 			return;
 		}
-		lastScrollTick = now;
+		lastScrollTick = nowTickMs;
+
+		int dir = settings.NaturalScroll ? -1 : 1;
 
 		if (w) {
-			SendMouseFlag(MOUSEEVENTF_WHEEL, unchecked((uint)WheelDelta));
+			sink.SendMouseFlag(MOUSEEVENTF_WHEEL, unchecked((uint)(WheelDelta * dir)));
 		}
 		if (s) {
-			SendMouseFlag(MOUSEEVENTF_WHEEL, unchecked((uint)-WheelDelta));
+			sink.SendMouseFlag(MOUSEEVENTF_WHEEL, unchecked((uint)(-WheelDelta * dir)));
 		}
 		if (a) {
-			SendMouseFlag(MOUSEEVENTF_HWHEEL, unchecked((uint)-WheelDelta));
+			sink.SendMouseFlag(MOUSEEVENTF_HWHEEL, unchecked((uint)(-WheelDelta * dir)));
 		}
 		if (d) {
-			SendMouseFlag(MOUSEEVENTF_HWHEEL, unchecked((uint)WheelDelta));
+			sink.SendMouseFlag(MOUSEEVENTF_HWHEEL, unchecked((uint)(WheelDelta * dir)));
 		}
 	}
 
@@ -249,38 +323,62 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 			accumX -= stepX;
 			accumY -= stepY;
 
-			if (GetCursorPos(out POINT current)) {
-				SetCursorPos(current.X + stepX, current.Y + stepY);
+			if (sink.TryGetCursorPos(out int currentX, out int currentY)) {
+				sink.SetCursorPos(currentX + stepX, currentY + stepY);
 			}
 		}
 	}
 
 	private void HandleMouseButtons(bool ctrl, bool shift) {
+		if (settings.EnableDragLock) {
+			bool fDown = pressedKeys.Contains(VK_F);
+			if (fDown && !lastFDown) {
+				dragLocked = !dragLocked;
+				if (dragLocked && !leftButtonDown) {
+					sink.SendMouseFlag(MOUSEEVENTF_LEFTDOWN);
+					leftButtonDown = true;
+				} else if (!dragLocked && leftButtonDown && !pressedKeys.Contains(VK_SPACE)) {
+					sink.SendMouseFlag(MOUSEEVENTF_LEFTUP);
+					leftButtonDown = false;
+				}
+			}
+			lastFDown = fDown;
+		} else {
+			lastFDown = false;
+		}
+
 		bool space = pressedKeys.Contains(VK_SPACE);
 
 		if (!space) {
-			if (leftButtonDown) {
-				SendMouseFlag(MOUSEEVENTF_LEFTUP);
+			if (leftButtonDown && !dragLocked) {
+				sink.SendMouseFlag(MOUSEEVENTF_LEFTUP);
 				leftButtonDown = false;
 			}
 			if (rightButtonDown) {
-				SendMouseFlag(MOUSEEVENTF_RIGHTUP);
+				sink.SendMouseFlag(MOUSEEVENTF_RIGHTUP);
 				rightButtonDown = false;
 			}
 			if (middleButtonDown) {
-				SendMouseFlag(MOUSEEVENTF_MIDDLEUP);
+				sink.SendMouseFlag(MOUSEEVENTF_MIDDLEUP);
 				middleButtonDown = false;
+			}
+		} else if (dragLocked) {
+			// 在拖拽锁定状态下按 Space 立即解锁并释放左键
+			dragLocked = false;
+			if (leftButtonDown) {
+				sink.SendMouseFlag(MOUSEEVENTF_LEFTUP);
+				leftButtonDown = false;
 			}
 		} else if (!leftButtonDown && !rightButtonDown && !middleButtonDown) {
 			// 严格按修饰键分流，杜绝 Ctrl+Space / Shift+Space 误触左键
 			if (ctrl) {
-				SendMouseFlag(MOUSEEVENTF_RIGHTDOWN);
+				sink.SendMouseFlag(MOUSEEVENTF_RIGHTDOWN);
 				rightButtonDown = true;
 			} else if (shift) {
-				SendMouseFlag(MOUSEEVENTF_MIDDLEDOWN);
+				sink.SendMouseFlag(MOUSEEVENTF_MIDDLEDOWN);
 				middleButtonDown = true;
 			} else {
-				SendMouseFlag(MOUSEEVENTF_LEFTDOWN);
+				sink.SendMouseFlag(MOUSEEVENTF_LEFTDOWN);
 				leftButtonDown = true;
 			}
 		}
@@ -290,27 +388,27 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 			bool eKey = pressedKeys.Contains(VK_E);
 
 			if (q && !xButton1Down) {
-				SendMouseFlag(MOUSEEVENTF_XDOWN, XBUTTON1);
+				sink.SendMouseFlag(MOUSEEVENTF_XDOWN, XBUTTON1);
 				xButton1Down = true;
 			} else if (!q && xButton1Down) {
-				SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
+				sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
 				xButton1Down = false;
 			}
 
 			if (eKey && !xButton2Down) {
-				SendMouseFlag(MOUSEEVENTF_XDOWN, XBUTTON2);
+				sink.SendMouseFlag(MOUSEEVENTF_XDOWN, XBUTTON2);
 				xButton2Down = true;
 			} else if (!eKey && xButton2Down) {
-				SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
+				sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
 				xButton2Down = false;
 			}
 		} else {
 			if (xButton1Down) {
-				SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
+				sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON1);
 				xButton1Down = false;
 			}
 			if (xButton2Down) {
-				SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
+				sink.SendMouseFlag(MOUSEEVENTF_XUP, XBUTTON2);
 				xButton2Down = false;
 			}
 		}
@@ -341,7 +439,11 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 			if (altF3 && !lastAltF3 && msg is WM_KEYDOWN or WM_SYSKEYDOWN) {
 				lastAltF3 = true;
 				pressedKeys.Remove(VK_F3);
-				_ = dispatcher.BeginInvoke(() => ToggleRequested?.Invoke(this, EventArgs.Empty));
+				if (dispatcher is not null) {
+					_ = dispatcher.BeginInvoke(() => ToggleRequested?.Invoke(this, EventArgs.Empty));
+				} else {
+					ToggleRequested?.Invoke(this, EventArgs.Empty);
+				}
 				return new IntPtr(1);
 			}
 
@@ -362,11 +464,14 @@ internal sealed class KeyboardMouseEngine : IDisposable {
 		return CallNextHookEx(hookId, nCode, wParam, lParam);
 	}
 
-	private bool ShouldBlockKey(int vk) {
+	internal bool ShouldBlockKey(int vk) {
 		if (vk is VK_W or VK_A or VK_S or VK_D or VK_SPACE or VK_LSHIFT or VK_RSHIFT) {
 			return true;
 		}
 		if (settings.EnableSideButtons && vk is VK_Q or VK_E) {
+			return true;
+		}
+		if (settings.EnableDragLock && vk == VK_F) {
 			return true;
 		}
 		return false;

@@ -58,6 +58,7 @@ internal static class NativeMethods {
 	public const int VK_A = 0x41;
 	public const int VK_D = 0x44;
 	public const int VK_E = 0x45;
+	public const int VK_F = 0x46;
 	public const int VK_Q = 0x51;
 	public const int VK_S = 0x53;
 	public const int VK_W = 0x57;

@@ -1,3 +1,4 @@
+using KeyboardMouseHook.Localization;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
@@ -7,16 +8,20 @@ using System.Text.Json;
 namespace KeyboardMouseHook.Models;
 
 public sealed class AppSettings {
+	public string Language { get; set; } = Loc.LangSystem;
 	public bool BlockKeyboard { get; set; } = true;
 	public double BaseSpeed { get; set; } = 240;
 	public double MaxSpeed { get; set; } = 1100;
 	public double FineSpeed { get; set; } = 100;
 	public int ScrollIntervalMs { get; set; } = 35;
+	public bool NaturalScroll { get; set; } = false;
 	public bool EnableSideButtons { get; set; } = true;
+	public bool EnableDragLock { get; set; } = true;
 	public bool PlayToggleSound { get; set; } = true;
 	public bool ShowStatusHud { get; set; } = true;
 
 	public void Normalize() {
+		Language = Loc.NormalizePreference(Language);
 		BaseSpeed = Math.Clamp(BaseSpeed, 60, 800);
 		MaxSpeed = Math.Clamp(MaxSpeed, BaseSpeed, 2400);
 		FineSpeed = Math.Clamp(FineSpeed, 30, BaseSpeed);
@@ -25,12 +30,15 @@ public sealed class AppSettings {
 
 	public AppSettings Clone() {
 		return new AppSettings {
+			Language = Language,
 			BlockKeyboard = BlockKeyboard,
 			BaseSpeed = BaseSpeed,
 			MaxSpeed = MaxSpeed,
 			FineSpeed = FineSpeed,
 			ScrollIntervalMs = ScrollIntervalMs,
+			NaturalScroll = NaturalScroll,
 			EnableSideButtons = EnableSideButtons,
+			EnableDragLock = EnableDragLock,
 			PlayToggleSound = PlayToggleSound,
 			ShowStatusHud = ShowStatusHud,
 		};

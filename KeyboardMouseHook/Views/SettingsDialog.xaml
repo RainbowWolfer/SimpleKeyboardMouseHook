@@ -3,7 +3,7 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	Title="Settings - Simple Keyboard Mouse Hook"
-	Width="460"
+	Width="476"
 	Background="{StaticResource AppBgBrush}"
 	Foreground="{StaticResource TextPrimaryBrush}"
 	ResizeMode="NoResize"
@@ -15,7 +15,7 @@
 		<!-- 速度与滚轮 -->
 		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
 			<StackPanel>
-				<TextBlock Style="{StaticResource SectionTitleStyle}" Text="Cursor &amp; Scroll"/>
+				<TextBlock x:Name="SectionCursorText" Style="{StaticResource SectionTitleStyle}" Text="Cursor &amp; Scroll"/>
 
 				<!-- Base Speed -->
 				<Grid Margin="0,2,0,10">
@@ -24,7 +24,7 @@
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
 					<DockPanel Margin="0,0,0,4">
-						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Base Speed"/>
+						<TextBlock x:Name="BaseSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Base Speed"/>
 						<TextBlock
 							x:Name="BaseSpeedValueText"
 							DockPanel.Dock="Right"
@@ -51,7 +51,7 @@
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
 					<DockPanel Margin="0,0,0,4">
-						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Max Speed (Accelerated)"/>
+						<TextBlock x:Name="MaxSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Max Speed (Accelerated)"/>
 						<TextBlock
 							x:Name="MaxSpeedValueText"
 							DockPanel.Dock="Right"
@@ -78,7 +78,7 @@
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
 					<DockPanel Margin="0,0,0,4">
-						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Fine Speed (Hold Ctrl)"/>
+						<TextBlock x:Name="FineSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Fine Speed (Hold Ctrl)"/>
 						<TextBlock
 							x:Name="FineSpeedValueText"
 							DockPanel.Dock="Right"
@@ -105,7 +105,7 @@
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
 					<DockPanel Margin="0,0,0,4">
-						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Scroll Interval (Lower = Faster)"/>
+						<TextBlock x:Name="ScrollIntervalLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Scroll Interval (Lower = Faster)"/>
 						<TextBlock
 							x:Name="ScrollIntervalValueText"
 							DockPanel.Dock="Right"
@@ -130,14 +130,56 @@
 		<!-- 行为与反馈 -->
 		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
 			<StackPanel>
-				<TextBlock Style="{StaticResource SectionTitleStyle}" Text="Behavior &amp; Feedback"/>
+				<TextBlock x:Name="SectionBehaviorText" Style="{StaticResource SectionTitleStyle}" Text="Behavior &amp; Feedback"/>
+
+				<!-- 界面语言分段选择 -->
+				<DockPanel Margin="0,0,0,10">
+					<TextBlock
+						x:Name="LanguageLabel"
+						VerticalAlignment="Center"
+						FontSize="14"
+						Foreground="{StaticResource TextPrimaryBrush}"
+						Text="Language"/>
+					<Border
+						DockPanel.Dock="Right"
+						HorizontalAlignment="Right"
+						Padding="2"
+						Background="{StaticResource ControlBgBrush}"
+						BorderBrush="{StaticResource BorderSubtleBrush}"
+						BorderThickness="1"
+						CornerRadius="7">
+						<StackPanel Orientation="Horizontal">
+							<RadioButton
+								x:Name="LangSystemRadio"
+								GroupName="UiLanguage"
+								Style="{StaticResource SegmentRadioStyle}"
+								Checked="LanguageRadio_Checked">
+								<TextBlock x:Name="LangSystemText" Text="Follow System"/>
+							</RadioButton>
+							<RadioButton
+								x:Name="LangEnglishRadio"
+								GroupName="UiLanguage"
+								Style="{StaticResource SegmentRadioStyle}"
+								Checked="LanguageRadio_Checked">
+								<TextBlock x:Name="LangEnglishText" Text="English"/>
+							</RadioButton>
+							<RadioButton
+								x:Name="LangChineseRadio"
+								GroupName="UiLanguage"
+								Style="{StaticResource SegmentRadioStyle}"
+								Checked="LanguageRadio_Checked">
+								<TextBlock x:Name="LangChineseText" Text="简体中文"/>
+							</RadioButton>
+						</StackPanel>
+					</Border>
+				</DockPanel>
 
 				<CheckBox
 					x:Name="BlockKeyboardCheck"
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock Text="Block mapped keys while active"/>
+					<TextBlock x:Name="BlockKeyboardText" Text="Block mapped keys while active"/>
 				</CheckBox>
 
 				<CheckBox
@@ -145,7 +187,23 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock Text="Enable Q / E as Mouse Back / Forward"/>
+					<TextBlock x:Name="SideButtonsText" Text="Enable Q / E as Mouse Back / Forward"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="DragLockCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock x:Name="DragLockText" Text="Enable F to toggle left-button drag lock"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="NaturalScrollCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock x:Name="NaturalScrollText" Text="Natural scrolling (invert wheel direction)"/>
 				</CheckBox>
 
 				<CheckBox
@@ -153,7 +211,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock Text="Play chime when toggling mode"/>
+					<TextBlock x:Name="PlaySoundText" Text="Play chime when toggling mode"/>
 				</CheckBox>
 
 				<CheckBox
@@ -161,7 +219,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock Text="Show on-screen status pill when toggling"/>
+					<TextBlock x:Name="ShowHudText" Text="Show on-screen status pill when toggling"/>
 				</CheckBox>
 
 				<CheckBox
@@ -169,7 +227,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="AutoStartCheck_Changed"
 					Unchecked="AutoStartCheck_Changed">
-					<TextBlock Text="Start automatically with Windows"/>
+					<TextBlock x:Name="AutoStartText" Text="Start automatically with Windows"/>
 				</CheckBox>
 			</StackPanel>
 		</Border>
@@ -180,7 +238,7 @@
 				DockPanel.Dock="Left"
 				Style="{StaticResource SecondaryButtonStyle}"
 				Click="ResetDefaults_Click">
-				<TextBlock Text="Reset Defaults"/>
+				<TextBlock x:Name="ResetDefaultsText" Text="Reset Defaults"/>
 			</Button>
 			<Button
 				DockPanel.Dock="Right"
@@ -189,7 +247,7 @@
 				IsCancel="True"
 				Style="{StaticResource PrimaryButtonStyle}"
 				Click="Close_Click">
-				<TextBlock Text="Done"/>
+				<TextBlock x:Name="DoneButtonText" Text="Done"/>
 			</Button>
 		</DockPanel>
 	</StackPanel>

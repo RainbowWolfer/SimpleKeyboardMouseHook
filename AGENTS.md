@@ -17,11 +17,13 @@
     - `App.xaml(.cs)`：全局暗色共享样式、单实例互斥与提权交接、托盘菜单与状态反馈协调。
     - `Core/NativeMethods.cs`：Win32 P/Invoke（`SendInput`、`WH_KEYBOARD_LL`、`Shell_NotifyIcon`、DWM 深色标题栏、`CreateIconIndirect`）。
     - `Core/KeyboardMouseEngine.cs`：按需启停高帧率循环、加减速与精调算法、修饰键分流、防卡键校准与异步钩子回调。
-    - `Models/AppSettings.cs`：`%LocalAppData%\RainbowWolfer\KeyboardMouseHook\settings.json` 持久化与开机自启助手。
-    - `TrayIcon.cs`：双态原生托盘图标（激活绿点 / 待机灰化）与 `TaskbarCreated` 自动重建。
+    - `Localization/Loc.cs`：零依赖中英双语本地化引擎（`system` / `en` / `zh-CN` 热切换）。
+    - `Models/AppSettings.cs`：`%LocalAppData%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json` 持久化与开机自启助手。
+    - `TrayIcon.cs`：双态原生托盘图标（激活全彩 / 待机灰化）与 `TaskbarCreated` 自动重建。
     - `Views/StatusHudWindow.xaml(.cs)`：无焦点点击穿透状态胶囊 HUD。
-    - `Views/SettingsDialog.xaml(.cs)`：速度/滚轮/反馈/开机自启设置窗口。
+    - `Views/SettingsDialog.xaml(.cs)`：速度/滚轮/语言/反馈/开机自启设置窗口。
     - `AboutDialog.xaml(.cs)`：关于与快捷键速查窗口。
+  - `SimpleKeyboardMouseHook.Tests/`：基于单包 `MSTest` 的单元测试工程（覆盖移动物理、修饰键分流、拖拽锁定、自然滚动、拦截键保护、Win32 ABI 与双语字典对称性）。
   - `Installer/`：Inno Setup 7 双架构（`Win64` / `ARM64`）安装与高 DPI / 深色模式 / 静默安全卸载脚本（`SimpleKeyboardMouseHook.iss`、`CodeDependencies.iss`、`UninstallEx.iss`、`UninstallEx_Languages.iss`、`Build Installer.bat`），在线按需拉取 `.NET 10 Desktop Runtime`。
   - `Scripts/`：4 包发布矩阵脚本（`Build Release Matrix.ps1` / `.bat`），输出双架构 `Installer.exe` 与自包含单文件 `Portable.exe`、`SHA256SUMS.txt` 及 `RELEASE_NOTES.md`。
   - `docs/`：暗色桌面风中英双语 GitHub Pages 静态官网。

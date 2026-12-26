@@ -10,7 +10,7 @@
 		zh: "Simple Keyboard Mouse Hook – 轻量 Windows 键盘控鼠标工具",
 	};
 
-	let currentTag = "v1.1.0";
+	let currentTag = "v1.2.0";
 	let currentArchLabel = "x64";
 
 	function getLang() {

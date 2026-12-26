@@ -373,5 +373,37 @@
 				</Setter.Value>
 			</Setter>
 		</Style>
+
+		<!-- 共享分段切换按钮（用于设置窗语言选择） -->
+		<Style x:Key="SegmentRadioStyle" TargetType="RadioButton">
+			<Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Padding" Value="10,5"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="RadioButton">
+						<Border
+							x:Name="SegBorder"
+							Background="Transparent"
+							CornerRadius="5"
+							Padding="{TemplateBinding Padding}">
+							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="SegBorder" Property="Background" Value="{StaticResource ControlHoverBrush}"/>
+								<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+							</Trigger>
+							<Trigger Property="IsChecked" Value="True">
+								<Setter TargetName="SegBorder" Property="Background" Value="{StaticResource AccentBrush}"/>
+								<Setter Property="Foreground" Value="#09130D"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
 	</Application.Resources>
 </Application>

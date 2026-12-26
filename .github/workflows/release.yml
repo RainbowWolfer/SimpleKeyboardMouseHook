@@ -40,6 +40,9 @@ jobs:
           echo "tag=$tag" >> $env:GITHUB_OUTPUT
           echo "version=$cleanVersion" >> $env:GITHUB_OUTPUT
 
+      - name: Run unit tests (MSTest)
+        run: dotnet test SimpleKeyboardMouseHook.Tests/SimpleKeyboardMouseHook.Tests.csproj -c Release -warnaserror --verbosity normal
+
       - name: Install Inno Setup 7
         shell: pwsh
         run: |

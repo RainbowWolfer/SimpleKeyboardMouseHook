@@ -26,16 +26,18 @@
 ## 界面预览
 
 <p align="center">
-  <img src="docs/images/about.png" alt="带有快捷键速查卡片的关于窗口" width="480" />
-  <img src="docs/images/settings.png" alt="光标速度、滚轮间隔与状态反馈设置窗口" width="440" />
+  <img src="docs/images/about.png" alt="带有快捷键速查卡片的关于窗口" width="460" />
+  <img src="docs/images/settings.png" alt="光标速度、滚轮间隔、语言与状态反馈设置窗口" width="440" />
   <br />
-  <sub><b>快捷键速查与实时设置</b>：随时微调起步速度、加速上限、慢速精调、滚轮间隔、浏览器侧键、提示音与状态胶囊。</sub>
+  <sub><b>快捷键速查与实时设置</b>：随时微调速度曲线、滚轮间隔、自然滚动、拖拽锁定、浏览器侧键、界面语言、提示音与状态胶囊。</sub>
 </p>
 
 <p align="center">
+  <img src="docs/images/context-menu.png" alt="现代暗色圆角托盘右键菜单" width="236" />
+  &nbsp;&nbsp;
   <img src="docs/images/hud.png" alt="不抢占焦点的底部状态提示胶囊" width="265" />
   <br />
-  <sub><b>清晰不打扰的状态反馈</b>：无焦点鼠标穿透的状态胶囊与双态托盘图标（启用时带绿点徽标，暂停时灰化待机）。</sub>
+  <sub><b>暗色圆角托盘菜单与无焦点胶囊</b>：与暗色窗口风格统一的圆角菜单、无焦点鼠标穿透的状态胶囊及双态托盘图标（启用时全彩，暂停时灰化）。</sub>
 </p>
 
 ---
@@ -51,6 +53,7 @@
 | `Space` | 鼠标左键点击（按住支持拖拽） |
 | `Ctrl + Space` | 鼠标右键点击 |
 | `Shift + Space` | 鼠标中键点击 |
+| `F` | 切换左键拖拽锁定（可在设置中开关） |
 | `Q / E` | 浏览器后退 / 前进侧键（可在设置中开关） |
 
 ---
@@ -60,8 +63,8 @@
 - **待机零占用**：暂停状态下完全停止移动定时器，空闲 CPU 占用归零；仅在激活态运行高帧率移动循环。
 - **平滑加减速与像素精调**：按真实时间步长积分并归一化斜向速度，起步稳、长按快；按住 `Ctrl` 即刻切入慢速精调，轻松点准小控件。
 - **严谨的修饰键分流**：`Ctrl + Space` 仅发右键、`Shift + Space` 仅发中键，杜绝误触左键；点击与滚轮全面使用现代 Win32 `SendInput`。
-- **双态托盘图标与无焦点浮标**：托盘图标在启用时叠加清晰绿点、暂停时柔和灰化；切换时可选播放轻短提示音并弹出不抢占焦点的底部状态胶囊。
-- **零第三方 NuGet 依赖**：纯 `.NET 10` 原生 WPF 与 Win32 P/Invoke 实现，配置保存于本地 `%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json`。
+- **双态托盘图标、暗色菜单与无焦点浮标**：托盘图标在启用时展示清晰全彩、暂停时柔和灰化，配现代暗色圆角托盘右键菜单、可选短提示音与不抢焦点的底部状态胶囊。
+- **零第三方 NuGet 依赖与中英双语**：纯 `.NET 10` 原生 WPF 与 Win32 P/Invoke 实现，内置 **English / 简体中文** 即时热切换与自然滚动开关，配置保存于 `%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json`。
 - **实用的桌面细节**：支持开机自启、托盘右键「以管理员身份重启」（便于操控任务管理器等提权窗口）、资源管理器重启后自动恢复托盘图标以及锁屏自动重置按键状态。
 
 ---
@@ -113,6 +116,7 @@ git clone https://github.com/RainbowWolfer/SimpleKeyboardMouseHook.git
 cd SimpleKeyboardMouseHook
 
 dotnet build SimpleKeyboardMouseHook.slnx -c Release -warnaserror
+dotnet test SimpleKeyboardMouseHook.slnx -c Release
 ```
 
 - `Scripts\Build Release Matrix.bat`：一次构建全部 4 个发行包（`Win64` / `ARM64` × `Installer` / `Portable`），校验 PE 架构头并生成 `SHA256SUMS.txt` 与 `bin\Publish\RELEASE_NOTES.md`。

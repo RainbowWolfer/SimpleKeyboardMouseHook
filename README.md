@@ -26,16 +26,18 @@ English | [简体中文](README_zh.md)
 ## Preview
 
 <p align="center">
-  <img src="docs/images/about.png" alt="About dialog with shortcut reference card" width="480" />
-  <img src="docs/images/settings.png" alt="Settings dialog for cursor speed, scroll interval and feedback options" width="440" />
+  <img src="docs/images/about.png" alt="About dialog with shortcut reference card" width="460" />
+  <img src="docs/images/settings.png" alt="Settings dialog for cursor speed, scroll interval, language and feedback options" width="440" />
   <br />
-  <sub><b>Shortcut reference and real-time settings</b>: tune base speed, accelerated top speed, fine-precision speed, scroll interval, side buttons, chime and on-screen status pill.</sub>
+  <sub><b>Shortcut reference and real-time settings</b>: tune speed curves, scroll interval, natural scrolling, drag lock, side buttons, UI language, chime and status pill.</sub>
 </p>
 
 <p align="center">
+  <img src="docs/images/context-menu.png" alt="Modern dark rounded system tray context menu" width="236" />
+  &nbsp;&nbsp;
   <img src="docs/images/hud.png" alt="Non-activating bottom status pill showing Mouse Mode ON" width="265" />
   <br />
-  <sub><b>Unobtrusive status feedback</b>: non-activating click-through HUD pill and dual-state system tray icon (green badge when active, dimmed when paused).</sub>
+  <sub><b>Modern dark tray menu and unobtrusive HUD</b>: rounded dark context menu, non-activating click-through status pill and dual-state tray icon (full color when active, dimmed when paused).</sub>
 </p>
 
 ---
@@ -51,6 +53,7 @@ English | [简体中文](README_zh.md)
 | `Space` | Left click (hold to drag) |
 | `Ctrl + Space` | Right click |
 | `Shift + Space` | Middle click |
+| `F` | Toggle left-button drag lock (configurable) |
 | `Q / E` | Browser Back / Forward side buttons (configurable) |
 
 ---
@@ -60,8 +63,8 @@ English | [简体中文](README_zh.md)
 - **Zero idle CPU usage**: the movement loop stops completely while paused and only runs while mouse mode is active.
 - **Smooth acceleration and fine precision**: starts at a controllable base speed for small targets, accelerates smoothly on sustained hold with normalized diagonal velocity, and drops to fine precision speed whenever `Ctrl` is held.
 - **Clean modifier routing**: `Ctrl + Space` sends right click and `Shift + Space` sends middle click without triggering accidental left clicks; all click and wheel events use modern Win32 `SendInput`.
-- **Dual-state tray icon and non-activating HUD**: shows a green status dot on the tray icon while active and dims when paused; optionally plays a short chime and displays a click-through bottom pill without stealing focus from your foreground window.
-- **Zero third-party NuGet dependencies**: built purely on .NET 10 WPF and Win32 P/Invoke, with JSON settings stored locally under `%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json`.
+- **Dual-state tray icon, dark menu and non-activating HUD**: displays the full-color icon while active and dims when paused, paired with a modern rounded dark tray menu, optional short chime and click-through bottom pill without stealing focus.
+- **Zero third-party NuGet dependencies & bilingual UI**: built purely on .NET 10 WPF and Win32 P/Invoke, with instant **English / 简体中文** hot-switching, optional natural scrolling and local JSON settings under `%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json`.
 - **Practical desktop details**: optional start with Windows, `Restart as Administrator` menu entry for controlling elevated windows, Explorer crash recovery (`TaskbarCreated`), and automatic state reset on screen lock.
 
 ---
@@ -113,6 +116,7 @@ git clone https://github.com/RainbowWolfer/SimpleKeyboardMouseHook.git
 cd SimpleKeyboardMouseHook
 
 dotnet build SimpleKeyboardMouseHook.slnx -c Release -warnaserror
+dotnet test SimpleKeyboardMouseHook.slnx -c Release
 ```
 
 - `Scripts\Build Release Matrix.bat`: builds all 4 release packages (`Win64` / `ARM64` × `Installer` / `Portable`), checks PE headers and generates `SHA256SUMS.txt` and `bin\Publish\RELEASE_NOTES.md`.

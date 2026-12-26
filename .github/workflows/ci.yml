@@ -37,6 +37,9 @@ jobs:
       - name: Build Debug (0 warnings gate)
         run: dotnet build SimpleKeyboardMouseHook.slnx -c Debug --no-restore -warnaserror
 
+      - name: Run unit tests (MSTest)
+        run: dotnet test SimpleKeyboardMouseHook.Tests/SimpleKeyboardMouseHook.Tests.csproj -c Debug --no-build --verbosity normal
+
       - name: Build Release (0 warnings gate)
         run: dotnet build SimpleKeyboardMouseHook.slnx -c Release --no-restore -warnaserror
 

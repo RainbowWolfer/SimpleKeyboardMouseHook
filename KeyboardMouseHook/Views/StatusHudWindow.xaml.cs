@@ -1,3 +1,4 @@
+using KeyboardMouseHook.Localization;
 using System;
 using System.Windows;
 using System.Windows.Interop;
@@ -33,7 +34,7 @@ public partial class StatusHudWindow : Window {
 
 		StatusDot.Fill = isActive ? ActiveDotBrush : InactiveDotBrush;
 		PillBorder.BorderBrush = isActive ? ActiveBorderBrush : InactiveBorderBrush;
-		StatusText.Text = isActive ? "Mouse Mode ON" : "Mouse Mode OFF";
+		StatusText.Text = isActive ? Loc.Get("Hud.On") : Loc.Get("Hud.Off");
 
 		Opacity = 0;
 		if (!IsVisible) {

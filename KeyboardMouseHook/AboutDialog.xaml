@@ -50,12 +50,13 @@
 							FontSize="12"
 							FontWeight="SemiBold"
 							Foreground="{StaticResource AccentBrush}"
-							Text="v1.1.0"/>
+							Text="v1.2.0"/>
 					</Border>
 				</StackPanel>
 
 				<StackPanel Margin="0,6,0,0" Orientation="Horizontal">
 					<TextBlock
+						x:Name="ByAuthorText"
 						FontSize="14"
 						Foreground="{StaticResource TextSecondaryBrush}"
 						Text="By RainbowWolfer  ·  "/>
@@ -72,7 +73,7 @@
 		<!-- 快捷键速查 -->
 		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
 			<StackPanel>
-				<TextBlock Style="{StaticResource SectionTitleStyle}" Text="Shortcuts"/>
+				<TextBlock x:Name="ShortcutsTitleText" Style="{StaticResource SectionTitleStyle}" Text="Shortcuts"/>
 
 				<Grid>
 					<Grid.ColumnDefinitions>
@@ -88,47 +89,53 @@
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
 
 					<Border Grid.Row="0" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Alt + F3"/>
 					</Border>
-					<TextBlock Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Toggle active / paused mode"/>
+					<TextBlock x:Name="KeyToggleText" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Toggle active / paused mode"/>
 
 					<Border Grid.Row="1" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="W / A / S / D"/>
 					</Border>
-					<TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Move cursor (smooth acceleration)"/>
+					<TextBlock x:Name="KeyMoveText" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Move cursor (smooth acceleration)"/>
 
 					<Border Grid.Row="2" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Ctrl + WASD"/>
 					</Border>
-					<TextBlock Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Fine slow-speed cursor precision"/>
+					<TextBlock x:Name="KeyFineText" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Fine slow-speed cursor precision"/>
 
 					<Border Grid.Row="3" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Shift + WASD"/>
 					</Border>
-					<TextBlock Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Vertical / horizontal mouse wheel"/>
+					<TextBlock x:Name="KeyScrollText" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Vertical / horizontal mouse wheel"/>
 
 					<Border Grid.Row="4" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Space"/>
 					</Border>
-					<TextBlock Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Left click / hold to drag"/>
+					<TextBlock x:Name="KeyLeftClickText" Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Left click / hold to drag"/>
 
 					<Border Grid.Row="5" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Ctrl + Space"/>
 					</Border>
-					<TextBlock Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Right click"/>
+					<TextBlock x:Name="KeyRightClickText" Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Right click"/>
 
 					<Border Grid.Row="6" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Shift + Space"/>
 					</Border>
-					<TextBlock Grid.Row="6" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Middle click"/>
+					<TextBlock x:Name="KeyMiddleClickText" Grid.Row="6" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Middle click"/>
 
-					<Border Grid.Row="7" Grid.Column="0" Style="{StaticResource KeycapBorderStyle}">
+					<Border Grid.Row="7" Grid.Column="0" Margin="0,0,0,8" Style="{StaticResource KeycapBorderStyle}">
+						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="F"/>
+					</Border>
+					<TextBlock x:Name="KeyDragLockText" Grid.Row="7" Grid.Column="1" Margin="0,0,0,8" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Toggle left-button drag lock"/>
+
+					<Border Grid.Row="8" Grid.Column="0" Style="{StaticResource KeycapBorderStyle}">
 						<TextBlock Style="{StaticResource KeycapTextStyle}" Text="Q / E"/>
 					</Border>
-					<TextBlock Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Browser Back / Forward side buttons"/>
+					<TextBlock x:Name="KeySideButtonsText" Grid.Row="8" Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" Text="Browser Back / Forward side buttons"/>
 				</Grid>
 			</StackPanel>
 		</Border>
@@ -136,6 +143,7 @@
 		<!-- 底部提示与关闭 -->
 		<DockPanel>
 			<TextBlock
+				x:Name="FooterHintText"
 				VerticalAlignment="Center"
 				FontSize="12"
 				Foreground="{StaticResource TextSecondaryBrush}"
@@ -147,7 +155,7 @@
 				IsCancel="True"
 				Style="{StaticResource PrimaryButtonStyle}"
 				Click="Close_Click">
-				<TextBlock Text="Close"/>
+				<TextBlock x:Name="CloseButtonText" Text="Close"/>
 			</Button>
 		</DockPanel>
 	</StackPanel>

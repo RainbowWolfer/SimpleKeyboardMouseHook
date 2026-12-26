@@ -21,4 +21,5 @@
     <File Path="Scripts/Build Release Matrix.ps1" />
   </Folder>
   <Project Path="KeyboardMouseHook/SimpleKeyboardMouseHook.csproj" />
+  <Project Path="SimpleKeyboardMouseHook.Tests/SimpleKeyboardMouseHook.Tests.csproj" />
 </Solution>

@@ -1,4 +1,5 @@
 using KeyboardMouseHook.Core;
+using KeyboardMouseHook.Localization;
 using KeyboardMouseHook.Models;
 using System;
 using System.Windows;
@@ -37,9 +38,41 @@ public partial class SettingsDialog : Window {
 		InitializeComponent();
 
 		SourceInitialized += (_, _) => NativeMethods.ApplyDarkTitleBar(new WindowInteropHelper(this).Handle);
-		Closed += (_, _) => instance = null;
+		Loc.LanguageChanged += Loc_LanguageChanged;
+		Closed += (_, _) => {
+			Loc.LanguageChanged -= Loc_LanguageChanged;
+			instance = null;
+		};
 
+		ApplyLocalization();
 		LoadFromSettings(currentSettings);
+	}
+
+	private void Loc_LanguageChanged(object? sender, EventArgs e) {
+		ApplyLocalization();
+	}
+
+	private void ApplyLocalization() {
+		Title = Loc.Get("Settings.WindowTitle");
+		SectionCursorText.Text = Loc.Get("Settings.SectionCursor");
+		BaseSpeedLabel.Text = Loc.Get("Settings.BaseSpeed");
+		MaxSpeedLabel.Text = Loc.Get("Settings.MaxSpeed");
+		FineSpeedLabel.Text = Loc.Get("Settings.FineSpeed");
+		ScrollIntervalLabel.Text = Loc.Get("Settings.ScrollInterval");
+		SectionBehaviorText.Text = Loc.Get("Settings.SectionBehavior");
+		LanguageLabel.Text = Loc.Get("Settings.Language");
+		LangSystemText.Text = Loc.Get("Settings.LangSystem");
+		LangEnglishText.Text = Loc.Get("Settings.LangEnglish");
+		LangChineseText.Text = Loc.Get("Settings.LangChinese");
+		BlockKeyboardText.Text = Loc.Get("Settings.BlockKeyboard");
+		SideButtonsText.Text = Loc.Get("Settings.SideButtons");
+		DragLockText.Text = Loc.Get("Settings.DragLock");
+		NaturalScrollText.Text = Loc.Get("Settings.NaturalScroll");
+		PlaySoundText.Text = Loc.Get("Settings.PlaySound");
+		ShowHudText.Text = Loc.Get("Settings.ShowHud");
+		AutoStartText.Text = Loc.Get("Settings.AutoStart");
+		ResetDefaultsText.Text = Loc.Get("Settings.ResetDefaults");
+		DoneButtonText.Text = Loc.Get("Settings.Done");
 	}
 
 	private void LoadFromSettings(AppSettings settings) {
@@ -50,8 +83,15 @@ public partial class SettingsDialog : Window {
 			FineSpeedSlider.Value = settings.FineSpeed;
 			ScrollIntervalSlider.Value = settings.ScrollIntervalMs;
 
+			string normalizedLang = Loc.NormalizePreference(settings.Language);
+			LangSystemRadio.IsChecked = normalizedLang == Loc.LangSystem;
+			LangEnglishRadio.IsChecked = normalizedLang == Loc.LangEnglish;
+			LangChineseRadio.IsChecked = normalizedLang == Loc.LangChinese;
+
 			BlockKeyboardCheck.IsChecked = settings.BlockKeyboard;
 			SideButtonsCheck.IsChecked = settings.EnableSideButtons;
+			DragLockCheck.IsChecked = settings.EnableDragLock;
+			NaturalScrollCheck.IsChecked = settings.NaturalScroll;
 			PlaySoundCheck.IsChecked = settings.PlayToggleSound;
 			ShowHudCheck.IsChecked = settings.ShowStatusHud;
 			AutoStartCheck.IsChecked = AutoStartHelper.IsEnabled();
@@ -67,6 +107,41 @@ public partial class SettingsDialog : Window {
 		MaxSpeedValueText.Text = $"{(int)Math.Round(MaxSpeedSlider.Value)} px/s";
 		FineSpeedValueText.Text = $"{(int)Math.Round(FineSpeedSlider.Value)} px/s";
 		ScrollIntervalValueText.Text = $"{(int)Math.Round(ScrollIntervalSlider.Value)} ms";
+	}
+
+	private string GetSelectedLanguage() {
+		if (LangEnglishRadio.IsChecked == true) {
+			return Loc.LangEnglish;
+		}
+		if (LangChineseRadio.IsChecked == true) {
+			return Loc.LangChinese;
+		}
+		return Loc.LangSystem;
+	}
+
+	private void EmitCurrentSettings() {
+		AppSettings updated = new() {
+			Language = GetSelectedLanguage(),
+			BlockKeyboard = BlockKeyboardCheck.IsChecked == true,
+			BaseSpeed = Math.Round(BaseSpeedSlider.Value),
+			MaxSpeed = Math.Round(MaxSpeedSlider.Value),
+			FineSpeed = Math.Round(FineSpeedSlider.Value),
+			ScrollIntervalMs = (int)Math.Round(ScrollIntervalSlider.Value),
+			NaturalScroll = NaturalScrollCheck.IsChecked == true,
+			EnableSideButtons = SideButtonsCheck.IsChecked == true,
+			EnableDragLock = DragLockCheck.IsChecked == true,
+			PlayToggleSound = PlaySoundCheck.IsChecked == true,
+			ShowStatusHud = ShowHudCheck.IsChecked == true,
+		};
+		updated.Normalize();
+		onSettingsChanged(updated);
+	}
+
+	private void LanguageRadio_Checked(object sender, RoutedEventArgs e) {
+		if (isLoading || !IsInitialized) {
+			return;
+		}
+		EmitCurrentSettings();
 	}
 
 	private void SettingControl_Changed(object sender, RoutedEventArgs e) {
@@ -87,18 +162,7 @@ public partial class SettingsDialog : Window {
 			isLoading = false;
 		}
 
-		AppSettings updated = new() {
-			BlockKeyboard = BlockKeyboardCheck.IsChecked == true,
-			BaseSpeed = Math.Round(BaseSpeedSlider.Value),
-			MaxSpeed = Math.Round(MaxSpeedSlider.Value),
-			FineSpeed = Math.Round(FineSpeedSlider.Value),
-			ScrollIntervalMs = (int)Math.Round(ScrollIntervalSlider.Value),
-			EnableSideButtons = SideButtonsCheck.IsChecked == true,
-			PlayToggleSound = PlaySoundCheck.IsChecked == true,
-			ShowStatusHud = ShowHudCheck.IsChecked == true,
-		};
-		updated.Normalize();
-		onSettingsChanged(updated);
+		EmitCurrentSettings();
 	}
 
 	private void AutoStartCheck_Changed(object sender, RoutedEventArgs e) {

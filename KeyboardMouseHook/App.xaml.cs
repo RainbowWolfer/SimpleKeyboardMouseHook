@@ -1,4 +1,5 @@
 using KeyboardMouseHook.Core;
+using KeyboardMouseHook.Localization;
 using KeyboardMouseHook.Models;
 using KeyboardMouseHook.Views;
 using System;
@@ -69,6 +70,9 @@ public partial class App : Application {
 		DispatcherUnhandledException += OnDispatcherUnhandledException;
 
 		settings = SettingsStore.Load();
+		Loc.ApplyPreference(settings.Language);
+		Loc.LanguageChanged += Loc_LanguageChanged;
+
 		engine = new KeyboardMouseEngine(Dispatcher, settings);
 		engine.ToggleRequested += Engine_ToggleRequested;
 
@@ -102,6 +106,8 @@ public partial class App : Application {
 		item_ToggleActive.IsChecked = false;
 		item_BlockKeyboard.IsChecked = settings.BlockKeyboard;
 		isUpdatingMenu = false;
+
+		ApplyTrayLocalization();
 
 		item_Settings.Icon = CreateMenuIcon("M12,15.5 A3.5,3.5 0 1 0 12,8.5 A3.5,3.5 0 1 0 12,15.5 Z M19.4,13.5 L21,12 L19.4,10.5 L19.8,8.3 L17.7,7.5 L17.1,5.3 L14.9,5.5 L13.4,3.8 L12,5.1 L10.6,3.8 L9.1,5.5 L6.9,5.3 L6.3,7.5 L4.2,8.3 L4.6,10.5 L3,12 L4.6,13.5 L4.2,15.7 L6.3,16.5 L6.9,18.7 L9.1,18.5 L10.6,20.2 L12,18.9 L13.4,20.2 L14.9,18.5 L17.1,18.7 L17.7,16.5 L19.8,15.7 Z");
 		item_RestartAdmin.Icon = CreateMenuIcon("M12,3 L19,6 V11.5 C19,16.1 16,19.9 12,21 C8,19.9 5,16.1 5,11.5 V6 Z");
@@ -140,6 +146,21 @@ public partial class App : Application {
 		contextMenu.Items.Add(item_Exit);
 
 		return contextMenu;
+	}
+
+	private void Loc_LanguageChanged(object? sender, EventArgs e) {
+		ApplyTrayLocalization();
+		bool active = engine?.IsActive ?? false;
+		trayIcon?.SetState(active, GetTrayTooltip(active));
+	}
+
+	private void ApplyTrayLocalization() {
+		item_ToggleActive.Header = Loc.Get("Tray.Active");
+		item_BlockKeyboard.Header = Loc.Get("Tray.BlockKeyboard");
+		item_Settings.Header = Loc.Get("Tray.Settings");
+		item_RestartAdmin.Header = Loc.Get("Tray.RestartAdmin");
+		item_About.Header = Loc.Get("Tray.About");
+		item_Exit.Header = Loc.Get("Tray.Exit");
 	}
 
 	private Path CreateMenuIcon(string geometryData) {
@@ -246,6 +267,7 @@ public partial class App : Application {
 	private void ApplySettings(AppSettings updated, bool syncDialog) {
 		updated.Normalize();
 		settings = updated;
+		Loc.ApplyPreference(settings.Language);
 		engine?.UpdateSettings(settings);
 		SettingsStore.Save(settings);
 
@@ -275,7 +297,7 @@ public partial class App : Application {
 	}
 
 	private static string GetTrayTooltip(bool isActive) =>
-		isActive ? $"{AppName} (Active)" : $"{AppName} (Paused)";
+		isActive ? Loc.Get("Tray.TooltipActive") : Loc.Get("Tray.TooltipPaused");
 
 	private static bool IsRunningAsAdministrator() {
 		try {
@@ -293,6 +315,7 @@ public partial class App : Application {
 	}
 
 	protected override void OnExit(ExitEventArgs e) {
+		Loc.LanguageChanged -= Loc_LanguageChanged;
 		hudWindow?.CloseSafely();
 		engine?.Dispose();
 		trayIcon?.Dispose();

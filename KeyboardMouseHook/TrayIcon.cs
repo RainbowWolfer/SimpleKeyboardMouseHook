@@ -97,52 +97,23 @@ internal sealed class TrayIcon : IDisposable {
 			return;
 		}
 
+		// 激活态直接沿用清晰彩色原图标（自带翠绿键帽与绿色 Hook 徽章，不再叠多余圆点）
+		activeIconHandle = baseIcon;
+
 		try {
 			BitmapSource baseBitmap = Imaging.CreateBitmapSourceFromHIcon(
 				baseIcon,
 				Int32Rect.Empty,
 				BitmapSizeOptions.FromWidthAndHeight(width, height));
 
-			activeIconHandle = CreateActiveIconHandle(baseBitmap, width, height);
 			inactiveIconHandle = CreateInactiveIconHandle(baseBitmap, width, height);
 		} catch (Exception ex) {
 			Debug.WriteLine(ex);
 		}
 
-		if (activeIconHandle == IntPtr.Zero) {
-			activeIconHandle = baseIcon;
-			baseIcon = IntPtr.Zero;
-		}
 		if (inactiveIconHandle == IntPtr.Zero) {
-			inactiveIconHandle = baseIcon != IntPtr.Zero ? baseIcon : LoadBaseIconHandle(width, height);
-			baseIcon = IntPtr.Zero;
+			inactiveIconHandle = activeIconHandle;
 		}
-
-		if (baseIcon != IntPtr.Zero) {
-			DestroyIcon(baseIcon);
-		}
-	}
-
-	private static IntPtr CreateActiveIconHandle(BitmapSource baseBitmap, int width, int height) {
-		DrawingVisual visual = new();
-		using (DrawingContext dc = visual.RenderOpen()) {
-			dc.DrawImage(baseBitmap, new Rect(0, 0, width, height));
-
-			double radius = Math.Max(3.2, width * 0.23);
-			double stroke = Math.Max(1.2, width * 0.08);
-			Point center = new(width - radius - (stroke * 0.5), height - radius - (stroke * 0.5));
-			Brush badgeFill = new SolidColorBrush(Color.FromRgb(0x22, 0xC5, 0x5E));
-			Pen badgeStroke = new(new SolidColorBrush(Color.FromRgb(0x0F, 0x17, 0x2A)), stroke);
-			dc.DrawEllipse(badgeFill, badgeStroke, center, radius, radius);
-		}
-
-		RenderTargetBitmap rendered = new(width, height, 96, 96, PixelFormats.Pbgra32);
-		rendered.Render(visual);
-
-		int stride = width * 4;
-		byte[] pixels = new byte[stride * height];
-		rendered.CopyPixels(pixels, stride, 0);
-		return CreateIconFromBgraPixels(pixels, width, height);
 	}
 
 	private static IntPtr CreateInactiveIconHandle(BitmapSource baseBitmap, int width, int height) {
@@ -158,7 +129,7 @@ internal sealed class TrayIcon : IDisposable {
 				continue;
 			}
 			double gray = (0.114 * pixels[i]) + (0.587 * pixels[i + 1]) + (0.299 * pixels[i + 2]);
-			byte muted = (byte)Math.Clamp(gray * 0.88, 0, 255);
+			byte muted = (byte)Math.Clamp(gray * 0.86, 0, 255);
 			pixels[i] = muted;
 			pixels[i + 1] = muted;
 			pixels[i + 2] = muted;
