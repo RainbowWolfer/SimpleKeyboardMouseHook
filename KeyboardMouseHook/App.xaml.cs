@@ -9,6 +9,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 
 namespace KeyboardMouseHook;
@@ -101,6 +103,11 @@ public partial class App : Application {
 		item_BlockKeyboard.IsChecked = settings.BlockKeyboard;
 		isUpdatingMenu = false;
 
+		item_Settings.Icon = CreateMenuIcon("M12,15.5 A3.5,3.5 0 1 0 12,8.5 A3.5,3.5 0 1 0 12,15.5 Z M19.4,13.5 L21,12 L19.4,10.5 L19.8,8.3 L17.7,7.5 L17.1,5.3 L14.9,5.5 L13.4,3.8 L12,5.1 L10.6,3.8 L9.1,5.5 L6.9,5.3 L6.3,7.5 L4.2,8.3 L4.6,10.5 L3,12 L4.6,13.5 L4.2,15.7 L6.3,16.5 L6.9,18.7 L9.1,18.5 L10.6,20.2 L12,18.9 L13.4,20.2 L14.9,18.5 L17.1,18.7 L17.7,16.5 L19.8,15.7 Z");
+		item_RestartAdmin.Icon = CreateMenuIcon("M12,3 L19,6 V11.5 C19,16.1 16,19.9 12,21 C8,19.9 5,16.1 5,11.5 V6 Z");
+		item_About.Icon = CreateMenuIcon("M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 Z M12,10.5 V16 M12,7.5 V8");
+		item_Exit.Icon = CreateMenuIcon("M10,5 H6 A2,2 0 0 0 4,7 V17 A2,2 0 0 0 6,19 H10 M15,16 L19,12 L15,8 M19,12 H9");
+
 		item_ToggleActive.Click += Item_ToggleActive_Click;
 		item_BlockKeyboard.Click += Item_BlockKeyboard_Click;
 		item_Settings.Click += Item_Settings_Click;
@@ -108,19 +115,46 @@ public partial class App : Application {
 		item_About.Click += Item_About_Click;
 		item_Exit.Click += Item_Exit_Click;
 
-		ContextMenu contextMenu = new();
+		ContextMenu contextMenu = new() {
+			Style = TryFindResource("TrayContextMenuStyle") as Style,
+		};
+		Style? menuItemStyle = TryFindResource("TrayMenuItemStyle") as Style;
+		Style? separatorStyle = TryFindResource("TraySeparatorStyle") as Style;
+
+		item_ToggleActive.Style = menuItemStyle;
+		item_BlockKeyboard.Style = menuItemStyle;
+		item_Settings.Style = menuItemStyle;
+		item_RestartAdmin.Style = menuItemStyle;
+		item_About.Style = menuItemStyle;
+		item_Exit.Style = menuItemStyle;
+
 		contextMenu.Items.Add(item_ToggleActive);
 		contextMenu.Items.Add(item_BlockKeyboard);
-		contextMenu.Items.Add(new Separator());
+		contextMenu.Items.Add(new Separator { Style = separatorStyle });
 		contextMenu.Items.Add(item_Settings);
 		if (!IsRunningAsAdministrator()) {
 			contextMenu.Items.Add(item_RestartAdmin);
 		}
 		contextMenu.Items.Add(item_About);
-		contextMenu.Items.Add(new Separator());
+		contextMenu.Items.Add(new Separator { Style = separatorStyle });
 		contextMenu.Items.Add(item_Exit);
 
 		return contextMenu;
+	}
+
+	private Path CreateMenuIcon(string geometryData) {
+		Brush strokeBrush = TryFindResource("TextSecondaryBrush") as Brush ?? Brushes.LightGray;
+		return new Path {
+			Width = 15,
+			Height = 15,
+			Stretch = Stretch.Uniform,
+			Data = Geometry.Parse(geometryData),
+			Stroke = strokeBrush,
+			StrokeThickness = 1.8,
+			StrokeStartLineCap = PenLineCap.Round,
+			StrokeEndLineCap = PenLineCap.Round,
+			StrokeLineJoin = PenLineJoin.Round,
+		};
 	}
 
 	private void Engine_ToggleRequested(object? sender, EventArgs e) {

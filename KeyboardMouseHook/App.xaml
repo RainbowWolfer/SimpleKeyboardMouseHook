@@ -230,5 +230,148 @@
 				</Setter.Value>
 			</Setter>
 		</Style>
+
+		<!-- 共享暗色圆角托盘右键菜单 -->
+		<Style x:Key="TraySeparatorStyle" TargetType="Separator">
+			<Setter Property="Margin" Value="10,4"/>
+			<Setter Property="Height" Value="1"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Separator">
+						<Border Height="1" Background="{StaticResource BorderSubtleBrush}"/>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<Style x:Key="TrayMenuItemStyle" TargetType="MenuItem">
+			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="Padding" Value="10,7"/>
+			<Setter Property="Margin" Value="0,1"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="MenuItem">
+						<Border
+							x:Name="ItemBorder"
+							Background="Transparent"
+							CornerRadius="6"
+							Padding="{TemplateBinding Padding}">
+							<Grid VerticalAlignment="Center">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="24"/>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+
+								<!-- 左侧勾选框 / 矢量图标槽 -->
+								<Grid Grid.Column="0" Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center">
+									<Border
+										x:Name="CheckBoxBg"
+										Width="16"
+										Height="16"
+										Background="{StaticResource ControlBgBrush}"
+										BorderBrush="{StaticResource BorderSubtleBrush}"
+										BorderThickness="1"
+										CornerRadius="4"
+										Visibility="Collapsed">
+										<Path
+											x:Name="CheckMark"
+											Data="M 3,7.5 L 6,10.5 L 11.5,4"
+											Stroke="#09130D"
+											StrokeEndLineCap="Round"
+											StrokeLineJoin="Round"
+											StrokeStartLineCap="Round"
+											StrokeThickness="2"
+											Visibility="Collapsed"/>
+									</Border>
+									<ContentPresenter
+										x:Name="IconPresenter"
+										HorizontalAlignment="Center"
+										VerticalAlignment="Center"
+										ContentSource="Icon"/>
+								</Grid>
+
+								<!-- 菜单文字 -->
+								<ContentPresenter
+									Grid.Column="1"
+									VerticalAlignment="Center"
+									ContentSource="Header"
+									RecognizesAccessKey="False"/>
+
+								<!-- 快捷键提示 -->
+								<Border
+									x:Name="GestureBadge"
+									Grid.Column="2"
+									Margin="18,0,0,0"
+									Padding="6,2"
+									VerticalAlignment="Center"
+									Background="{StaticResource ControlBgBrush}"
+									BorderBrush="{StaticResource BorderSubtleBrush}"
+									BorderThickness="1"
+									CornerRadius="4"
+									Visibility="Visible">
+									<TextBlock
+										FontFamily="Consolas, Segoe UI"
+										FontSize="12"
+										Foreground="{StaticResource TextSecondaryBrush}"
+										Text="{TemplateBinding InputGestureText}"/>
+								</Border>
+							</Grid>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="InputGestureText" Value="">
+								<Setter TargetName="GestureBadge" Property="Visibility" Value="Collapsed"/>
+							</Trigger>
+							<Trigger Property="IsCheckable" Value="True">
+								<Setter TargetName="CheckBoxBg" Property="Visibility" Value="Visible"/>
+								<Setter TargetName="IconPresenter" Property="Visibility" Value="Collapsed"/>
+							</Trigger>
+							<Trigger Property="IsChecked" Value="True">
+								<Setter TargetName="CheckBoxBg" Property="Background" Value="{StaticResource AccentBrush}"/>
+								<Setter TargetName="CheckBoxBg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+								<Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+							</Trigger>
+							<Trigger Property="IsHighlighted" Value="True">
+								<Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ControlHoverBrush}"/>
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ControlPressBrush}"/>
+							</Trigger>
+							<Trigger Property="IsEnabled" Value="False">
+								<Setter Property="Opacity" Value="0.45"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<Style x:Key="TrayContextMenuStyle" TargetType="ContextMenu">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="HasDropShadow" Value="False"/>
+			<Setter Property="MinWidth" Value="236"/>
+			<Setter Property="SnapsToDevicePixels" Value="True"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="ContextMenu">
+						<Border
+							Margin="8"
+							Padding="6"
+							Background="{StaticResource CardBgBrush}"
+							BorderBrush="#383846"
+							BorderThickness="1"
+							CornerRadius="10">
+							<Border.Effect>
+								<DropShadowEffect BlurRadius="14" Direction="270" Opacity="0.48" ShadowDepth="4" Color="#000000"/>
+							</Border.Effect>
+							<StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+						</Border>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
 	</Application.Resources>
 </Application>

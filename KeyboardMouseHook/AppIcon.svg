@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+	<defs>
+		<linearGradient id="kbFace" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#FAFAFA"/>
+			<stop offset="100%" stop-color="#D4D4D8"/>
+		</linearGradient>
+		<linearGradient id="kbSide" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#A1A1AA"/>
+			<stop offset="100%" stop-color="#71717A"/>
+		</linearGradient>
+		<linearGradient id="hookGreen" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#4ADE80"/>
+			<stop offset="100%" stop-color="#16A34A"/>
+		</linearGradient>
+		<filter id="dropShadow" x="-15%" y="-15%" width="135%" height="135%">
+			<feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.32"/>
+		</filter>
+	</defs>
+
+	<!-- 无底板：微倾现代紧凑键盘主体（含微妙立体底厚与柔和描边，深浅背景皆清晰） -->
+	<g transform="rotate(-10 118 118)" filter="url(#dropShadow)">
+		<!-- 立体底厚层 -->
+		<rect x="20" y="64" width="196" height="122" rx="24" fill="url(#kbSide)"/>
+		<!-- 键盘顶面 -->
+		<rect x="20" y="54" width="196" height="120" rx="24" fill="url(#kbFace)" stroke="#71717A" stroke-width="3"/>
+
+		<!-- 第一排按键（W 键翠绿点亮） -->
+		<rect x="38" y="72" width="28" height="24" rx="6" fill="#272730"/>
+		<rect x="75" y="72" width="28" height="24" rx="6" fill="#22C55E"/>
+		<rect x="112" y="72" width="28" height="24" rx="6" fill="#272730"/>
+		<rect x="149" y="72" width="49" height="24" rx="6" fill="#272730"/>
+
+		<!-- 第二排按键（A / S / D 翠绿点亮） -->
+		<rect x="38" y="105" width="28" height="24" rx="6" fill="#22C55E"/>
+		<rect x="75" y="105" width="28" height="24" rx="6" fill="#22C55E"/>
+		<rect x="112" y="105" width="28" height="24" rx="6" fill="#22C55E"/>
+		<rect x="149" y="105" width="49" height="24" rx="6" fill="#272730"/>
+
+		<!-- 第三排按键（含空格键） -->
+		<rect x="38" y="138" width="36" height="20" rx="6" fill="#272730"/>
+		<rect x="83" y="138" width="80" height="20" rx="6" fill="#272730"/>
+		<rect x="172" y="138" width="26" height="20" rx="6" fill="#272730"/>
+	</g>
+
+	<!-- 右下角翠绿 Hook 对勾徽章 -->
+	<g filter="url(#dropShadow)">
+		<circle cx="190" cy="184" r="46" fill="url(#hookGreen)" stroke="#14532D" stroke-width="5"/>
+		<path d="M170 185 L184 199 L212 168" fill="none" stroke="#052E16" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+	</g>
+</svg>
