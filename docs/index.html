@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#141417">
+
+	<title>Simple Keyboard Mouse Hook – Keyboard mouse control for Windows</title>
+	<meta name="description" content="A lightweight Windows tray tool for keyboard-driven mouse movement, clicks and scrolling (.NET 10 WPF, zero dependencies, x64 and ARM64).">
+	<meta name="author" content="RainbowWolfer">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://rainbowwolfer.github.io/SimpleKeyboardMouseHook/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Simple Keyboard Mouse Hook">
+	<meta property="og:title" content="Simple Keyboard Mouse Hook – Keyboard mouse control for Windows">
+	<meta property="og:description" content="Control your Windows mouse cursor, clicks and scroll wheel from the keyboard. Zero dependencies, native x64 and ARM64.">
+	<meta property="og:url" content="https://rainbowwolfer.github.io/SimpleKeyboardMouseHook/">
+	<meta property="og:image" content="https://rainbowwolfer.github.io/SimpleKeyboardMouseHook/images/about.png">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Simple Keyboard Mouse Hook – Keyboard mouse control for Windows">
+	<meta name="twitter:description" content="Control your Windows mouse cursor, clicks and scroll wheel from the keyboard. Zero dependencies, native x64 and ARM64.">
+	<meta name="twitter:image" content="https://rainbowwolfer.github.io/SimpleKeyboardMouseHook/images/about.png">
+
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="stylesheet" href="styles.css">
+
+	<script>
+		(() => {
+			try {
+				const params = new URLSearchParams(location.search);
+				const q = params.get("lang");
+				const saved = localStorage.getItem("skmh-lang");
+				const autoZh = (navigator.language || "").toLowerCase().startsWith("zh");
+				const lang = (q === "zh" || q === "en") ? q : (saved === "zh" || saved === "en") ? saved : (autoZh ? "zh" : "en");
+				document.documentElement.dataset.lang = lang;
+				document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+			} catch {
+				// Keep default English if storage is restricted.
+			}
+		})();
+	</script>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		"name": "Simple Keyboard Mouse Hook",
+		"alternateName": ["SimpleKeyboardMouseHook"],
+		"description": "A lightweight Windows tray tool for keyboard-driven mouse movement, clicks and scrolling built on .NET 10 WPF with zero third-party dependencies.",
+		"url": "https://rainbowwolfer.github.io/SimpleKeyboardMouseHook/",
+		"applicationCategory": "UtilitiesApplication",
+		"operatingSystem": "Windows 10 (19041+), Windows 11",
+		"processorRequirements": "x64, ARM64",
+		"softwareVersion": "1.1.0",
+		"downloadUrl": "https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest",
+		"codeRepository": "https://github.com/RainbowWolfer/SimpleKeyboardMouseHook",
+		"license": "https://opensource.org/licenses/MIT",
+		"isAccessibleForFree": true,
+		"inLanguage": ["en", "zh-CN"],
+		"author": {
+			"@type": "Person",
+			"name": "RainbowWolfer",
+			"url": "https://github.com/RainbowWolfer"
+		},
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		}
+	}
+	</script>
+</head>
+<body>
+	<a href="#main-content" class="skip-link visually-hidden">
+		<span data-i18n="en">Skip to main content</span>
+		<span data-i18n="zh">跳至正文</span>
+	</a>
+
+	<header class="site-header">
+		<div class="container header-inner">
+			<a href="./" class="brand" aria-label="Simple Keyboard Mouse Hook home">
+				<img src="favicon.svg" alt="" width="28" height="28" class="brand-logo">
+				<span class="brand-name">Simple Keyboard Mouse Hook</span>
+			</a>
+
+			<nav class="site-nav" aria-label="Primary">
+				<ul class="nav-list">
+					<li><a href="#shortcuts"><span data-i18n="en">Shortcuts</span><span data-i18n="zh">快捷键</span></a></li>
+					<li><a href="#features"><span data-i18n="en">Features</span><span data-i18n="zh">功能特性</span></a></li>
+					<li><a href="#screenshots"><span data-i18n="en">Screenshots</span><span data-i18n="zh">界面预览</span></a></li>
+					<li><a href="#download"><span data-i18n="en">Download</span><span data-i18n="zh">下载</span></a></li>
+					<li><a href="#faq"><span data-i18n="en">FAQ</span><span data-i18n="zh">常见问题</span></a></li>
+				</ul>
+			</nav>
+
+			<div class="header-actions">
+				<div class="lang-switch" role="group" aria-label="Language">
+					<button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+					<button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+				</div>
+
+				<a href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook" class="btn btn-subtle nav-github">
+					<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+						<path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/>
+					</svg>
+					<span>GitHub</span>
+				</a>
+			</div>
+		</div>
+	</header>
+
+	<main id="main-content" tabindex="-1">
+		<section class="hero">
+			<div class="container hero-grid">
+				<div class="hero-copy">
+					<a id="release-pill" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest" class="release-link">
+						<span class="release-dot" aria-hidden="true"></span>
+						<span id="release-pill-text-en" data-i18n="en">Latest release: v1.1.0</span>
+						<span id="release-pill-text-zh" data-i18n="zh">最新版本：v1.1.0</span>
+					</a>
+
+					<h1>Simple Keyboard Mouse Hook</h1>
+
+					<p class="hero-lead" data-i18n="en">
+						Control your Windows mouse cursor, clicks and scroll wheel from the keyboard.
+					</p>
+					<p class="hero-lead" data-i18n="zh">
+						用键盘控制 Windows 鼠标光标、点击与滚轮的轻量系统托盘工具。
+					</p>
+
+					<p class="hero-sub" data-i18n="en">
+						A quiet .NET 10 WPF tray utility with zero third-party packages. Press <kbd>Alt + F3</kbd> or click the tray icon to steer the cursor with <kbd>WASD</kbd>, slow down with <kbd>Ctrl</kbd>, scroll with <kbd>Shift</kbd> and click with <kbd>Space</kbd>.
+					</p>
+					<p class="hero-sub" data-i18n="zh">
+						纯 .NET 10 原生 WPF 实现，零第三方包依赖。按 <kbd>Alt + F3</kbd> 或左键单击托盘图标即可开关：<kbd>WASD</kbd> 平滑移光标，<kbd>Ctrl</kbd> 慢速微调，<kbd>Shift</kbd> 滚轮滚动，<kbd>Space</kbd> 左右中键点击。
+					</p>
+
+					<ul class="hero-metrics" aria-label="Highlights">
+						<li>
+							<span data-i18n="en"><strong>0%</strong> idle CPU while paused</span>
+							<span data-i18n="zh">暂停待机 <strong>0%</strong> CPU 占用</span>
+						</li>
+						<li>
+							<span data-i18n="en"><strong>0</strong> third-party NuGet dependencies</span>
+							<span data-i18n="zh"><strong>0</strong> 第三方 NuGet 依赖</span>
+						</li>
+						<li>
+							<span data-i18n="en"><strong>100%</strong> offline &amp; zero telemetry</span>
+							<span data-i18n="zh"><strong>100%</strong> 纯本地离线零遥测</span>
+						</li>
+					</ul>
+
+					<div class="hero-actions">
+						<a id="primary-download-btn" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest" class="btn btn-primary">
+							<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M12 3v12"/>
+								<path d="m7 10 5 5 5-5"/>
+								<path d="M5 21h14"/>
+							</svg>
+							<span id="primary-download-label-en" data-i18n="en">Download v1.1.0 · x64 installer</span>
+							<span id="primary-download-label-zh" data-i18n="zh">下载 v1.1.0 · x64 安装版</span>
+						</a>
+						<a href="#download" class="btn btn-secondary">
+							<span data-i18n="en">All packages</span>
+							<span data-i18n="zh">全部下载包</span>
+						</a>
+					</div>
+
+					<p id="release-status-en" class="status-line" data-i18n="en" aria-live="polite">
+						Windows 10 / 11 · Native x64 and ARM64 · .NET 10 WPF · MIT license
+					</p>
+					<p id="release-status-zh" class="status-line" data-i18n="zh" aria-live="polite">
+						支持 Windows 10 / 11 · 原生 x64 与 ARM64 · .NET 10 WPF · MIT 开源协议
+					</p>
+				</div>
+
+				<figure class="hero-visual">
+					<button
+						type="button"
+						class="screenshot-trigger"
+						data-lightbox-src="images/about.png"
+						data-lightbox-caption-en="About dialog with quick shortcut reference card and dynamic version badge."
+						data-lightbox-caption-zh="带有完整快捷键速查卡与动态版本号徽章的关于窗口。"
+						aria-label="Enlarge shortcut overview screenshot">
+						<img src="images/about.png" alt="Simple Keyboard Mouse Hook about dialog with shortcut reference" width="750" height="681" fetchpriority="high" class="screenshot-img">
+					</button>
+				</figure>
+			</div>
+		</section>
+
+		<section id="shortcuts" class="section section-alt">
+			<div class="container">
+				<div class="section-head">
+					<h2>
+						<span data-i18n="en">One-handed shortcut map</span>
+						<span data-i18n="zh">单手快捷键映射</span>
+					</h2>
+					<p data-i18n="en">Every control stays within natural left-hand reach without triggering Windows menu bar focus.</p>
+					<p data-i18n="zh">所有高频操作均落在左手自然指位区间，且不会像单按 Alt 那样误触前台窗口菜单栏焦点。</p>
+				</div>
+
+				<div class="shortcuts-grid">
+					<div class="shortcut-item"><kbd>Alt + F3</kbd><span data-i18n="en">Toggle active / paused mode</span><span data-i18n="zh">全局开关启用 / 暂停</span></div>
+					<div class="shortcut-item"><kbd>W / A / S / D</kbd><span data-i18n="en">Move cursor with smooth acceleration</span><span data-i18n="zh">平滑加减速移动光标</span></div>
+					<div class="shortcut-item"><kbd>Ctrl + WASD</kbd><span data-i18n="en">Fine slow-speed cursor precision</span><span data-i18n="zh">慢速像素级精细微调</span></div>
+					<div class="shortcut-item"><kbd>Shift + WASD</kbd><span data-i18n="en">Vertical &amp; horizontal mouse wheel</span><span data-i18n="zh">垂直 / 水平滚轮滚动</span></div>
+					<div class="shortcut-item"><kbd>Space</kbd><span data-i18n="en">Left click (hold to drag)</span><span data-i18n="zh">左键点击（按住支持拖拽）</span></div>
+					<div class="shortcut-item"><kbd>Ctrl + Space</kbd><span data-i18n="en">Right click</span><span data-i18n="zh">鼠标右键点击</span></div>
+					<div class="shortcut-item"><kbd>Shift + Space</kbd><span data-i18n="en">Middle click</span><span data-i18n="zh">鼠标中键点击</span></div>
+					<div class="shortcut-item"><kbd>Q / E</kbd><span data-i18n="en">Browser Back / Forward side buttons</span><span data-i18n="zh">浏览器后退 / 前进侧键</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="features" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>
+						<span data-i18n="en">Built for quiet daily use</span>
+						<span data-i18n="zh">轻量、稳定、顺手</span>
+					</h2>
+				</div>
+
+				<ul class="features-list">
+					<li class="feature">
+						<h3><span data-i18n="en">Smooth acceleration &amp; fine mode</span><span data-i18n="zh">平滑加速与像素精调</span></h3>
+						<p data-i18n="en">Frame-delta movement with a sub-pixel accumulator and normalized diagonals starts slow for tiny buttons and accelerates smoothly across 4K or multi-monitor desktops.</p>
+						<p data-i18n="zh">基于真实帧间隔积分与亚像素累加器，斜向移动自动归一化；起步稳、长按快，按住 Ctrl 立刻降速做像素级定位。</p>
+					</li>
+					<li class="feature">
+						<h3><span data-i18n="en">Dual-state tray &amp; click-through HUD</span><span data-i18n="zh">双态托盘图标与无焦点浮标</span></h3>
+						<p data-i18n="en">Know your current state at a glance: the tray icon displays a green badge while active and dims when paused, paired with an optional short chime and non-activating bottom pill.</p>
+						<p data-i18n="zh">托盘图标在启用时显示清晰绿点、暂停时柔和灰化，配合可选短提示音与不抢焦点的点击穿透状态胶囊。</p>
+					</li>
+					<li class="feature">
+						<h3><span data-i18n="en">Clean SendInput &amp; zero stuck keys</span><span data-i18n="zh">SendInput 与防卡键保护</span></h3>
+						<p data-i18n="en">Uses Win32 SendInput for reliable clicks and scrolling, releases held buttons cleanly on pause or screen lock, and keeps low-level hook callbacks non-blocking.</p>
+						<p data-i18n="zh">全面采用现代 Win32 SendInput，停用与锁屏自动释放按键与鼠标状态，钩子回调异步投递避免被系统摘钩。</p>
+					</li>
+					<li class="feature">
+						<h3><span data-i18n="en">Live settings &amp; elevation handoff</span><span data-i18n="zh">实时设置与提权重启</span></h3>
+						<p data-i18n="en">Tune speed curves, scroll rate, side buttons and Windows autostart in real time (saved to local JSON). Need to click inside Task Manager? Use Restart as Administrator from the tray menu.</p>
+						<p data-i18n="zh">速度曲线、滚轮频率、侧键开关与开机自启均实时生效并持久化到本地 JSON；操控管理员窗口时可从托盘一键提权重启。</p>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<section id="screenshots" class="section section-alt">
+			<div class="container">
+				<div class="section-head">
+					<h2><span data-i18n="en">Interface preview</span><span data-i18n="zh">界面预览</span></h2>
+				</div>
+
+				<div class="preview-grid">
+					<figure class="preview-card">
+						<button
+							type="button"
+							class="screenshot-trigger"
+							data-lightbox-src="images/settings.png"
+							data-lightbox-caption-en="Settings dialog: adjust base speed, accelerated max speed, Ctrl fine speed, scroll interval and feedback toggles in real time."
+							data-lightbox-caption-zh="设置窗口：实时调节起步速度、最高加速、Ctrl 精调速度、滚轮间隔与状态反馈开关。"
+							aria-label="Enlarge settings dialog screenshot">
+							<img src="images/settings.png" alt="Simple Keyboard Mouse Hook settings dialog" width="690" height="851" loading="lazy" class="screenshot-img">
+						</button>
+						<figcaption>
+							<span data-i18n="en">Real-time cursor speed, scroll interval, feedback and autostart settings.</span>
+							<span data-i18n="zh">实时调节指针速度曲线、滚轮间隔、状态反馈与开机自启。</span>
+						</figcaption>
+					</figure>
+
+					<figure class="preview-card">
+						<button
+							type="button"
+							class="screenshot-trigger"
+							data-lightbox-src="images/hud.png"
+							data-lightbox-caption-en="Non-activating, click-through bottom status pill shown briefly when toggling mouse mode."
+							data-lightbox-caption-zh="切换模式时在屏幕底部短暂显示的无焦点点击穿透状态胶囊。"
+							aria-label="Enlarge status HUD screenshot">
+							<img src="images/hud.png" alt="Simple Keyboard Mouse Hook bottom status pill" width="398" height="99" loading="lazy" class="screenshot-img hud-preview-img">
+						</button>
+						<figcaption>
+							<span data-i18n="en">Optional click-through HUD pill that fades out automatically without stealing focus.</span>
+							<span data-i18n="zh">可选无焦点状态胶囊，短暂提示后自动淡出，不打断当前窗口输入。</span>
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section id="download" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2><span data-i18n="en">Download</span><span data-i18n="zh">下载</span></h2>
+					<p data-i18n="en">Windows 10 (19041+) or Windows 11. Built automatically by GitHub Actions for both x64 and ARM64.</p>
+					<p data-i18n="zh">支持 Windows 10（19041+）与 Windows 11，所有发行包均由 GitHub Actions 自动编译，原生提供 x64 与 ARM64。</p>
+				</div>
+
+				<div class="matrix-card">
+					<div class="table-wrapper">
+						<table class="download-table">
+							<thead>
+								<tr>
+									<th><span data-i18n="en">Architecture</span><span data-i18n="zh">架构</span></th>
+									<th><span data-i18n="en">Installer (Framework-dependent)</span><span data-i18n="zh">安装版（框架依赖）</span></th>
+									<th><span data-i18n="en">Portable Single-File (Self-contained)</span><span data-i18n="zh">单文件便携版（自包含）</span></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th>Windows x64 <span class="arch-hint" data-i18n="en">Most PCs</span><span class="arch-hint" data-i18n="zh">绝大多数电脑</span></th>
+									<td data-col-label="Installer">
+										<a class="dl-link dl-link-recommended" data-slot="Win64-Installer" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">
+											<span data-i18n="en">Win64 Installer</span><span data-i18n="zh">Win64 安装版</span>
+											<span class="dl-size"></span>
+										</a>
+									</td>
+									<td data-col-label="Portable">
+										<a class="dl-link" data-slot="Win64-Portable" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">
+											<span data-i18n="en">Win64 Portable</span><span data-i18n="zh">Win64 便携版</span>
+											<span class="dl-size"></span>
+										</a>
+									</td>
+								</tr>
+								<tr>
+									<th>Windows ARM64 <span class="arch-hint" data-i18n="en">Surface Pro / Snapdragon</span><span class="arch-hint" data-i18n="zh">骁龙本 / Surface Pro</span></th>
+									<td data-col-label="Installer">
+										<a class="dl-link" data-slot="ARM64-Installer" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">
+											<span data-i18n="en">ARM64 Installer</span><span data-i18n="zh">ARM64 安装版</span>
+											<span class="dl-size"></span>
+										</a>
+									</td>
+									<td data-col-label="Portable">
+										<a class="dl-link" data-slot="ARM64-Portable" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">
+											<span data-i18n="en">ARM64 Portable</span><span data-i18n="zh">ARM64 便携版</span>
+											<span class="dl-size"></span>
+										</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<ul class="download-notes">
+					<li>
+						<span data-i18n="en"><strong>Installer</strong> is tiny and installs the matching .NET 10 Desktop Runtime automatically if needed.</span>
+						<span data-i18n="zh"><strong>安装版</strong>体积小巧，缺少 .NET 10 桌面运行时时会自动下载并安装。</span>
+					</li>
+					<li>
+						<span data-i18n="en"><strong>Portable</strong> bundles the .NET 10 runtime into a single <code>.exe</code> with no installation required.</span>
+						<span data-i18n="zh"><strong>便携版</strong>内置完整 .NET 10 运行时，单个 <code>.exe</code> 免安装随拷随用。</span>
+					</li>
+					<li>
+						<span data-i18n="en"><strong>Windows SmartScreen</strong>: unsigned personal open-source binaries may trigger a first-run prompt; click <em>More info &rarr; Run anyway</em> and verify hashes via <code>SHA256SUMS.txt</code>.</span>
+						<span data-i18n="zh"><strong>Windows SmartScreen</strong>：个人开源软件未购买商业签名证书，首次运行点<em>更多信息 &rarr; 仍要运行</em>即可，可通过 <code>SHA256SUMS.txt</code> 校验哈希。</span>
+					</li>
+				</ul>
+
+				<div class="download-meta">
+					<a id="release-page-link" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">
+						<span data-i18n="en">Release notes on GitHub</span><span data-i18n="zh">查看 GitHub 发布说明</span>
+					</a>
+					<span aria-hidden="true">·</span>
+					<a id="checksums-link" href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest">SHA256SUMS.txt</a>
+					<span aria-hidden="true">·</span>
+					<a href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/blob/master/CHANGELOG.md">
+						<span data-i18n="en">Full changelog</span><span data-i18n="zh">完整更新日志</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section id="faq" class="section section-alt">
+			<div class="container container-narrow">
+				<div class="section-head">
+					<h2><span data-i18n="en">Frequently asked questions</span><span data-i18n="zh">常见问题</span></h2>
+				</div>
+
+				<div class="faq-list">
+					<details>
+						<summary>
+							<span data-i18n="en">Why can't it click inside Task Manager or elevated terminals?</span>
+							<span data-i18n="zh">为什么无法在任务管理器或管理员终端里模拟点击？</span>
+						</summary>
+						<p data-i18n="en">Windows User Interface Privilege Isolation (UIPI) blocks standard processes from injecting input into elevated windows. Right-click the tray icon and choose <strong>Restart as Administrator</strong> when you need to control elevated apps.</p>
+						<p data-i18n="zh">这是 Windows 的 UIPI 安全隔离机制限制。需要操控管理员权限窗口时，右键托盘图标选择 <strong>Restart as Administrator</strong> 即可无缝提权重启。</p>
+					</details>
+					<details>
+						<summary>
+							<span data-i18n="en">Does it log keystrokes or connect to the internet?</span>
+							<span data-i18n="zh">软件会记录键盘输入或联网上传数据吗？</span>
+						</summary>
+						<p data-i18n="en">No. It is 100% offline with zero network calls and zero telemetry. Key events are inspected strictly in memory to translate active shortcuts into mouse inputs.</p>
+						<p data-i18n="zh">不会。软件 100% 纯本地离线运行，零遥测、无任何联网请求；低级键盘钩子仅在内存中即时响应快捷键，不记录任何按键内容。</p>
+					</details>
+					<details>
+						<summary>
+							<span data-i18n="en">Where are settings stored?</span>
+							<span data-i18n="zh">配置文件保存在哪里？</span>
+						</summary>
+						<p data-i18n="en">Preferences are saved in <code>%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json</code>. The uninstaller lets you choose whether to keep or remove it.</p>
+						<p data-i18n="zh">配置保存在 <code>%LOCALAPPDATA%\RainbowWolfer\SimpleKeyboardMouseHook\settings.json</code>，卸载向导支持自主选择保留或一并删除。</p>
+					</details>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<span>&copy; 2026 RainbowWolfer · MIT License</span>
+			<div class="footer-links">
+				<a href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook">GitHub</a>
+				<a href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest"><span data-i18n="en">Releases</span><span data-i18n="zh">发布页</span></a>
+				<a href="https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/issues"><span data-i18n="en">Issues</span><span data-i18n="zh">问题反馈</span></a>
+			</div>
+		</div>
+	</footer>
+
+	<dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+		<div class="lightbox-frame">
+			<form method="dialog" class="lightbox-bar">
+				<p id="lightbox-caption" class="lightbox-caption"></p>
+				<button type="submit" class="btn btn-subtle" aria-label="Close preview">&times;</button>
+			</form>
+			<img id="lightbox-image" src="" alt="" class="lightbox-image">
+		</div>
+	</dialog>
+
+	<script src="app.js" defer></script>
+</body>
+</html>

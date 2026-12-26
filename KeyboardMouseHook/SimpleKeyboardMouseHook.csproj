@@ -1,14 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFrameworks>net8.0-windows;net472;net48</TargetFrameworks>
+		<TargetFramework>net10.0-windows</TargetFramework>
 		<Nullable>enable</Nullable>
 		<UseWPF>true</UseWPF>
-		<LangVersion>12</LangVersion>
+		<AssemblyName>SimpleKeyboardMouseHook</AssemblyName>
+		<RootNamespace>KeyboardMouseHook</RootNamespace>
 		<ApplicationIcon>AppIcon.ico</ApplicationIcon>
 
-		<Version>1.0.5</Version>
+		<Version>1.1.0</Version>
+		<Company>RainbowWolfer</Company>
+		<Authors>RainbowWolfer</Authors>
+		<Product>Simple Keyboard Mouse Hook</Product>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -22,19 +26,6 @@
 	<ItemGroup>
 		<None Remove="AppIcon.ico" />
 		<None Remove="AppIcon.png" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Costura.Fody" Version="6.0.0">
-			<PrivateAssets>all</PrivateAssets>
-		</PackageReference>
-		<PackageReference Include="Fody" Version="6.9.3">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-		<PackageReference Include="RW.Common" Version="1.0.36" />
-		<PackageReference Include="RW.Common.WPF" Version="1.0.36" />
 	</ItemGroup>
 
 	<ItemGroup>

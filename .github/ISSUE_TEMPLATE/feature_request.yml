@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest a new shortcut, cursor control option, or UX improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea that fits Simple Keyboard Mouse Hook's lightweight workflow? Share the details below!
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Cursor Movement & Acceleration
+        - Shortcuts & Key Remapping
+        - Clicks / Scrolling / Side Buttons
+        - Tray Icon / HUD / Audio Feedback
+        - Multi-Monitor & High DPI
+        - Installer & Packaging
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What keyboard-mouse workflow pain point would this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working.
+    validations:
+      required: true

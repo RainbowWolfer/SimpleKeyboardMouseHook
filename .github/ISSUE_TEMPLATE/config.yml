@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Latest Releases
+    url: https://github.com/RainbowWolfer/SimpleKeyboardMouseHook/releases/latest
+    about: Check if a newer release already includes the fix or feature before opening an issue.

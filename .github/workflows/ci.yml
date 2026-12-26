@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+  pull_request:
+    branches: [master]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & Verify (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore SimpleKeyboardMouseHook.slnx
+
+      - name: Build Debug (0 warnings gate)
+        run: dotnet build SimpleKeyboardMouseHook.slnx -c Debug --no-restore -warnaserror
+
+      - name: Build Release (0 warnings gate)
+        run: dotnet build SimpleKeyboardMouseHook.slnx -c Release --no-restore -warnaserror
+
+      - name: Publish Release (x64 & ARM64) & verify clean output
+        shell: pwsh
+        run: |
+          foreach ($rid in @('win-x64', 'win-arm64')) {
+            $outDir = "artifacts/release-$rid"
+            dotnet publish KeyboardMouseHook/SimpleKeyboardMouseHook.csproj -c Release -r $rid --no-self-contained -o $outDir -warnaserror
+            if ($LASTEXITCODE -ne 0) {
+              throw "Publish failed for $rid"
+            }
+            $probes = @(Get-ChildItem $outDir -Include "MAX.MCP.*", "WpfVisualTreeMcp.*", "WpfBuddy.*" -Recurse -File -ErrorAction SilentlyContinue)
+            if ($probes.Count -gt 0) {
+              throw "MCP probe DLLs leaked into Release output ($rid): $(($probes | ForEach-Object { $_.Name }) -join ', ')"
+            }
+          }

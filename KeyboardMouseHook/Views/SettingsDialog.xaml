@@ -1,0 +1,197 @@
+<Window
+	x:Class="KeyboardMouseHook.Views.SettingsDialog"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="Settings - Simple Keyboard Mouse Hook"
+	Width="460"
+	Background="{StaticResource AppBgBrush}"
+	Foreground="{StaticResource TextPrimaryBrush}"
+	ResizeMode="NoResize"
+	ShowInTaskbar="True"
+	SizeToContent="Height"
+	WindowStartupLocation="CenterScreen">
+
+	<StackPanel Margin="20,18">
+		<!-- 速度与滚轮 -->
+		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+			<StackPanel>
+				<TextBlock Style="{StaticResource SectionTitleStyle}" Text="Cursor &amp; Scroll"/>
+
+				<!-- Base Speed -->
+				<Grid Margin="0,2,0,10">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+					</Grid.RowDefinitions>
+					<DockPanel Margin="0,0,0,4">
+						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Base Speed"/>
+						<TextBlock
+							x:Name="BaseSpeedValueText"
+							DockPanel.Dock="Right"
+							HorizontalAlignment="Right"
+							FontFamily="Consolas, Segoe UI"
+							FontSize="12"
+							Foreground="{StaticResource TextSecondaryBrush}"/>
+					</DockPanel>
+					<Slider
+						x:Name="BaseSpeedSlider"
+						Grid.Row="1"
+						IsSnapToTickEnabled="True"
+						Maximum="800"
+						Minimum="60"
+						Style="{StaticResource ModernSliderStyle}"
+						TickFrequency="10"
+						ValueChanged="SettingControl_Changed"/>
+				</Grid>
+
+				<!-- Max Speed -->
+				<Grid Margin="0,2,0,10">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+					</Grid.RowDefinitions>
+					<DockPanel Margin="0,0,0,4">
+						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Max Speed (Accelerated)"/>
+						<TextBlock
+							x:Name="MaxSpeedValueText"
+							DockPanel.Dock="Right"
+							HorizontalAlignment="Right"
+							FontFamily="Consolas, Segoe UI"
+							FontSize="12"
+							Foreground="{StaticResource TextSecondaryBrush}"/>
+					</DockPanel>
+					<Slider
+						x:Name="MaxSpeedSlider"
+						Grid.Row="1"
+						IsSnapToTickEnabled="True"
+						Maximum="2400"
+						Minimum="200"
+						Style="{StaticResource ModernSliderStyle}"
+						TickFrequency="20"
+						ValueChanged="SettingControl_Changed"/>
+				</Grid>
+
+				<!-- Fine Speed -->
+				<Grid Margin="0,2,0,10">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+					</Grid.RowDefinitions>
+					<DockPanel Margin="0,0,0,4">
+						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Fine Speed (Hold Ctrl)"/>
+						<TextBlock
+							x:Name="FineSpeedValueText"
+							DockPanel.Dock="Right"
+							HorizontalAlignment="Right"
+							FontFamily="Consolas, Segoe UI"
+							FontSize="12"
+							Foreground="{StaticResource TextSecondaryBrush}"/>
+					</DockPanel>
+					<Slider
+						x:Name="FineSpeedSlider"
+						Grid.Row="1"
+						IsSnapToTickEnabled="True"
+						Maximum="400"
+						Minimum="30"
+						Style="{StaticResource ModernSliderStyle}"
+						TickFrequency="10"
+						ValueChanged="SettingControl_Changed"/>
+				</Grid>
+
+				<!-- Scroll Interval -->
+				<Grid Margin="0,2,0,0">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+					</Grid.RowDefinitions>
+					<DockPanel Margin="0,0,0,4">
+						<TextBlock FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Scroll Interval (Lower = Faster)"/>
+						<TextBlock
+							x:Name="ScrollIntervalValueText"
+							DockPanel.Dock="Right"
+							HorizontalAlignment="Right"
+							FontFamily="Consolas, Segoe UI"
+							FontSize="12"
+							Foreground="{StaticResource TextSecondaryBrush}"/>
+					</DockPanel>
+					<Slider
+						x:Name="ScrollIntervalSlider"
+						Grid.Row="1"
+						IsSnapToTickEnabled="True"
+						Maximum="150"
+						Minimum="15"
+						Style="{StaticResource ModernSliderStyle}"
+						TickFrequency="5"
+						ValueChanged="SettingControl_Changed"/>
+				</Grid>
+			</StackPanel>
+		</Border>
+
+		<!-- 行为与反馈 -->
+		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+			<StackPanel>
+				<TextBlock Style="{StaticResource SectionTitleStyle}" Text="Behavior &amp; Feedback"/>
+
+				<CheckBox
+					x:Name="BlockKeyboardCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock Text="Block mapped keys while active"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="SideButtonsCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock Text="Enable Q / E as Mouse Back / Forward"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="PlaySoundCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock Text="Play chime when toggling mode"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="ShowHudCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="SettingControl_Changed"
+					Unchecked="SettingControl_Changed">
+					<TextBlock Text="Show on-screen status pill when toggling"/>
+				</CheckBox>
+
+				<CheckBox
+					x:Name="AutoStartCheck"
+					Style="{StaticResource ModernCheckBoxStyle}"
+					Checked="AutoStartCheck_Changed"
+					Unchecked="AutoStartCheck_Changed">
+					<TextBlock Text="Start automatically with Windows"/>
+				</CheckBox>
+			</StackPanel>
+		</Border>
+
+		<!-- 底部按钮 -->
+		<DockPanel>
+			<Button
+				DockPanel.Dock="Left"
+				Style="{StaticResource SecondaryButtonStyle}"
+				Click="ResetDefaults_Click">
+				<TextBlock Text="Reset Defaults"/>
+			</Button>
+			<Button
+				DockPanel.Dock="Right"
+				HorizontalAlignment="Right"
+				MinWidth="96"
+				IsCancel="True"
+				Style="{StaticResource PrimaryButtonStyle}"
+				Click="Close_Click">
+				<TextBlock Text="Done"/>
+			</Button>
+		</DockPanel>
+	</StackPanel>
+
+</Window>

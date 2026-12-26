@@ -1,11 +1,24 @@
 <Solution>
   <Folder Name="/_SolutionItems/">
+    <File Path=".editorconfig" />
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
-    <File Path="Installer/KeyboardMouseHook.aip" />
+    <File Path="AGENTS.md" />
+    <File Path="CHANGELOG.md" />
     <File Path="LICENSE.txt" />
-    <File Path="nuget.config" />
     <File Path="README.md" />
+    <File Path="README_zh.md" />
+  </Folder>
+  <Folder Name="/Installer/">
+    <File Path="Installer/Build Installer.bat" />
+    <File Path="Installer/CodeDependencies.iss" />
+    <File Path="Installer/SimpleKeyboardMouseHook.iss" />
+    <File Path="Installer/UninstallEx.iss" />
+    <File Path="Installer/UninstallEx_Languages.iss" />
+  </Folder>
+  <Folder Name="/Scripts/">
+    <File Path="Scripts/Build Release Matrix.bat" />
+    <File Path="Scripts/Build Release Matrix.ps1" />
   </Folder>
   <Project Path="KeyboardMouseHook/SimpleKeyboardMouseHook.csproj" />
 </Solution>

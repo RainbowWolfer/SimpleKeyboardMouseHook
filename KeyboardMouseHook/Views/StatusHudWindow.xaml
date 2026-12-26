@@ -1,0 +1,55 @@
+<Window
+	x:Class="KeyboardMouseHook.Views.StatusHudWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	AllowsTransparency="True"
+	Background="Transparent"
+	Focusable="False"
+	IsHitTestVisible="False"
+	ResizeMode="NoResize"
+	ShowActivated="False"
+	ShowInTaskbar="False"
+	SizeToContent="WidthAndHeight"
+	Topmost="True"
+	WindowStyle="None">
+
+	<Border
+		x:Name="PillBorder"
+		Margin="12"
+		Padding="16,10"
+		Background="#EB18181B"
+		BorderBrush="#33FFFFFF"
+		BorderThickness="1"
+		CornerRadius="18">
+		<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+			<Ellipse
+				x:Name="StatusDot"
+				Width="10"
+				Height="10"
+				Margin="0,0,10,0"
+				VerticalAlignment="Center"
+				Fill="#22C55E"/>
+
+			<TextBlock
+				x:Name="StatusText"
+				VerticalAlignment="Center"
+				FontSize="14"
+				FontWeight="SemiBold"
+				Foreground="#F4F4F5"
+				Text="Mouse Mode ON"/>
+
+			<Border
+				Margin="12,0,0,0"
+				Padding="8,2"
+				VerticalAlignment="Center"
+				Background="#1FFFFFFF"
+				CornerRadius="6">
+				<TextBlock
+					FontSize="12"
+					Foreground="#A1A1AA"
+					Text="Alt+F3"/>
+			</Border>
+		</StackPanel>
+	</Border>
+
+</Window>
