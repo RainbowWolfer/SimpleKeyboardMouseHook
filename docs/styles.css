@@ -334,7 +334,12 @@
 
 	.hero-metrics strong {
 		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
 		color: var(--accent);
+	}
+
+	.dl-size {
+		font-variant-numeric: tabular-nums;
 	}
 
 	.hero-actions {

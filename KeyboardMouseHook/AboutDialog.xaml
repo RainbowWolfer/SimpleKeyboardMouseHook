@@ -14,9 +14,9 @@
 	WindowStartupLocation="CenterScreen"
 	mc:Ignorable="d">
 
-	<StackPanel Margin="20,18">
+	<StackPanel Margin="16,14">
 		<!-- 顶部品牌信息 -->
-		<Grid Margin="0,0,0,16">
+		<Grid Margin="0,0,0,12">
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="Auto"/>
 				<ColumnDefinition Width="*"/>
@@ -71,7 +71,7 @@
 		</Grid>
 
 		<!-- 快捷键速查 -->
-		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
 			<StackPanel>
 				<TextBlock x:Name="ShortcutsTitleText" Style="{StaticResource SectionTitleStyle}" Text="Shortcuts"/>
 
@@ -155,7 +155,7 @@
 				IsCancel="True"
 				Style="{StaticResource PrimaryButtonStyle}"
 				Click="Close_Click">
-				<TextBlock x:Name="CloseButtonText" Text="Close"/>
+				<TextBlock x:Name="CloseButtonText" Text="Close" TextWrapping="NoWrap"/>
 			</Button>
 		</DockPanel>
 	</StackPanel>

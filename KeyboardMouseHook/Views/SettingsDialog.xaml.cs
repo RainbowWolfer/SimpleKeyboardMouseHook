@@ -33,6 +33,16 @@ public partial class SettingsDialog : Window {
 		instance?.LoadFromSettings(settings);
 	}
 
+	internal static int IntervalMsToScrollStepsPerSecond(int intervalMs) {
+		int clamped = Math.Clamp(intervalMs, 15, 200);
+		return Math.Clamp((int)Math.Round(1000.0 / clamped), 5, 65);
+	}
+
+	internal static int ScrollStepsPerSecondToIntervalMs(double stepsPerSecond) {
+		double clamped = Math.Clamp(stepsPerSecond, 5, 65);
+		return Math.Clamp((int)Math.Round(1000.0 / clamped), 15, 200);
+	}
+
 	public SettingsDialog(AppSettings currentSettings, Action<AppSettings> onSettingsChanged) {
 		this.onSettingsChanged = onSettingsChanged;
 		InitializeComponent();
@@ -50,6 +60,7 @@ public partial class SettingsDialog : Window {
 
 	private void Loc_LanguageChanged(object? sender, EventArgs e) {
 		ApplyLocalization();
+		RefreshValueLabels();
 	}
 
 	private void ApplyLocalization() {
@@ -58,7 +69,7 @@ public partial class SettingsDialog : Window {
 		BaseSpeedLabel.Text = Loc.Get("Settings.BaseSpeed");
 		MaxSpeedLabel.Text = Loc.Get("Settings.MaxSpeed");
 		FineSpeedLabel.Text = Loc.Get("Settings.FineSpeed");
-		ScrollIntervalLabel.Text = Loc.Get("Settings.ScrollInterval");
+		ScrollSpeedLabel.Text = Loc.Get("Settings.ScrollSpeed");
 		SectionBehaviorText.Text = Loc.Get("Settings.SectionBehavior");
 		LanguageLabel.Text = Loc.Get("Settings.Language");
 		LangSystemText.Text = Loc.Get("Settings.LangSystem");
@@ -66,8 +77,11 @@ public partial class SettingsDialog : Window {
 		LangChineseText.Text = Loc.Get("Settings.LangChinese");
 		BlockKeyboardText.Text = Loc.Get("Settings.BlockKeyboard");
 		SideButtonsText.Text = Loc.Get("Settings.SideButtons");
+		SideButtonsCheck.ToolTip = Loc.Get("Settings.SideButtonsTooltip");
 		DragLockText.Text = Loc.Get("Settings.DragLock");
+		DragLockCheck.ToolTip = Loc.Get("Settings.DragLockTooltip");
 		NaturalScrollText.Text = Loc.Get("Settings.NaturalScroll");
+		NaturalScrollCheck.ToolTip = Loc.Get("Settings.NaturalScrollTooltip");
 		PlaySoundText.Text = Loc.Get("Settings.PlaySound");
 		ShowHudText.Text = Loc.Get("Settings.ShowHud");
 		AutoStartText.Text = Loc.Get("Settings.AutoStart");
@@ -81,7 +95,7 @@ public partial class SettingsDialog : Window {
 			BaseSpeedSlider.Value = settings.BaseSpeed;
 			MaxSpeedSlider.Value = settings.MaxSpeed;
 			FineSpeedSlider.Value = settings.FineSpeed;
-			ScrollIntervalSlider.Value = settings.ScrollIntervalMs;
+			ScrollSpeedSlider.Value = IntervalMsToScrollStepsPerSecond(settings.ScrollIntervalMs);
 
 			string normalizedLang = Loc.NormalizePreference(settings.Language);
 			LangSystemRadio.IsChecked = normalizedLang == Loc.LangSystem;
@@ -106,7 +120,7 @@ public partial class SettingsDialog : Window {
 		BaseSpeedValueText.Text = $"{(int)Math.Round(BaseSpeedSlider.Value)} px/s";
 		MaxSpeedValueText.Text = $"{(int)Math.Round(MaxSpeedSlider.Value)} px/s";
 		FineSpeedValueText.Text = $"{(int)Math.Round(FineSpeedSlider.Value)} px/s";
-		ScrollIntervalValueText.Text = $"{(int)Math.Round(ScrollIntervalSlider.Value)} ms";
+		ScrollSpeedValueText.Text = string.Format(Loc.Get("Settings.ScrollSpeedFormat"), (int)Math.Round(ScrollSpeedSlider.Value));
 	}
 
 	private string GetSelectedLanguage() {
@@ -126,7 +140,7 @@ public partial class SettingsDialog : Window {
 			BaseSpeed = Math.Round(BaseSpeedSlider.Value),
 			MaxSpeed = Math.Round(MaxSpeedSlider.Value),
 			FineSpeed = Math.Round(FineSpeedSlider.Value),
-			ScrollIntervalMs = (int)Math.Round(ScrollIntervalSlider.Value),
+			ScrollIntervalMs = ScrollStepsPerSecondToIntervalMs(ScrollSpeedSlider.Value),
 			NaturalScroll = NaturalScrollCheck.IsChecked == true,
 			EnableSideButtons = SideButtonsCheck.IsChecked == true,
 			EnableDragLock = DragLockCheck.IsChecked == true,
@@ -179,6 +193,18 @@ public partial class SettingsDialog : Window {
 	}
 
 	private void ResetDefaults_Click(object sender, RoutedEventArgs e) {
+		MessageBoxResult confirm = MessageBox.Show(
+			this,
+			Loc.Get("Settings.ResetConfirmBody"),
+			Loc.Get("Settings.ResetConfirmTitle"),
+			MessageBoxButton.YesNo,
+			MessageBoxImage.Question,
+			MessageBoxResult.No);
+
+		if (confirm != MessageBoxResult.Yes) {
+			return;
+		}
+
 		AppSettings defaults = new();
 		LoadFromSettings(defaults);
 		onSettingsChanged(defaults);

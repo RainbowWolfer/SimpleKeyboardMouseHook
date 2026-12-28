@@ -166,8 +166,8 @@ public partial class App : Application {
 	private Path CreateMenuIcon(string geometryData) {
 		Brush strokeBrush = TryFindResource("TextSecondaryBrush") as Brush ?? Brushes.LightGray;
 		return new Path {
-			Width = 15,
-			Height = 15,
+			Width = 14,
+			Height = 14,
 			Stretch = Stretch.Uniform,
 			Data = Geometry.Parse(geometryData),
 			Stroke = strokeBrush,

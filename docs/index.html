@@ -140,16 +140,16 @@
 
 					<ul class="hero-metrics" aria-label="Highlights">
 						<li>
-							<span data-i18n="en"><strong>0%</strong> idle CPU while paused</span>
-							<span data-i18n="zh">暂停待机 <strong>0%</strong> CPU 占用</span>
+							<span data-i18n="en"><strong>9</strong> one-handed shortcuts</span>
+							<span data-i18n="zh"><strong>9</strong> 组左手自然指位快捷键</span>
 						</li>
 						<li>
-							<span data-i18n="en"><strong>0</strong> third-party NuGet dependencies</span>
-							<span data-i18n="zh"><strong>0</strong> 第三方 NuGet 依赖</span>
+							<span data-i18n="en"><strong>x64 &amp; ARM64</strong> native .NET 10 WPF</span>
+							<span data-i18n="zh"><strong>x64 &amp; ARM64</strong> 原生 .NET 10 WPF</span>
 						</li>
 						<li>
-							<span data-i18n="en"><strong>100%</strong> offline &amp; zero telemetry</span>
-							<span data-i18n="zh"><strong>100%</strong> 纯本地离线零遥测</span>
+							<span data-i18n="en"><strong>100%</strong> local offline utility</span>
+							<span data-i18n="zh"><strong>100%</strong> 纯本地离线运行</span>
 						</li>
 					</ul>
 
@@ -185,7 +185,7 @@
 						data-lightbox-caption-en="About dialog with quick shortcut reference card and dynamic version badge."
 						data-lightbox-caption-zh="带有完整快捷键速查卡与动态版本号徽章的关于窗口。"
 						aria-label="Enlarge shortcut overview screenshot">
-						<img src="images/about.png" alt="Simple Keyboard Mouse Hook about dialog with shortcut reference" width="750" height="681" fetchpriority="high" class="screenshot-img">
+						<img src="images/about.png" alt="Simple Keyboard Mouse Hook about dialog with shortcut reference" width="750" height="662" fetchpriority="high" class="screenshot-img">
 					</button>
 				</figure>
 			</div>
@@ -233,18 +233,18 @@
 					</li>
 					<li class="feature">
 						<h3><span data-i18n="en">Dual-state tray &amp; click-through HUD</span><span data-i18n="zh">双态托盘图标与无焦点浮标</span></h3>
-						<p data-i18n="en">Know your current state at a glance: the tray icon displays a green badge while active and dims when paused, paired with an optional short chime and non-activating bottom pill.</p>
-						<p data-i18n="zh">托盘图标在启用时显示清晰绿点、暂停时柔和灰化，配合可选短提示音与不抢焦点的点击穿透状态胶囊。</p>
+						<p data-i18n="en">Know your current state at a glance: the tray icon shows full color while active and dims to grayscale when paused, paired with a dark rounded menu, optional short chime and click-through bottom pill.</p>
+						<p data-i18n="zh">托盘图标在启用时展示清晰全彩、暂停时柔和灰化，配合暗色圆角右键菜单、可选短提示音与不抢焦点的底部状态胶囊。</p>
 					</li>
 					<li class="feature">
-						<h3><span data-i18n="en">Clean SendInput &amp; zero stuck keys</span><span data-i18n="zh">SendInput 与防卡键保护</span></h3>
-						<p data-i18n="en">Uses Win32 SendInput for reliable clicks and scrolling, releases held buttons cleanly on pause or screen lock, and keeps low-level hook callbacks non-blocking.</p>
-						<p data-i18n="zh">全面采用现代 Win32 SendInput，停用与锁屏自动释放按键与鼠标状态，钩子回调异步投递避免被系统摘钩。</p>
+						<h3><span data-i18n="en">Full mouse coverage &amp; drag lock</span><span data-i18n="zh">完整鼠标操作与拖拽锁定</span></h3>
+						<p data-i18n="en">Supports left, right and middle clicks, four-way scrolling with optional natural scroll, Q/E browser side buttons, and one-key F drag lock via modern Win32 SendInput.</p>
+						<p data-i18n="zh">通过现代 Win32 SendInput 完整覆盖左右中键点击、四向滚轮与自然滚动、Q/E 浏览器侧键以及一键 F 拖拽锁定。</p>
 					</li>
 					<li class="feature">
-						<h3><span data-i18n="en">Live settings &amp; elevation handoff</span><span data-i18n="zh">实时设置与提权重启</span></h3>
-						<p data-i18n="en">Tune speed curves, scroll rate, side buttons and Windows autostart in real time (saved to local JSON). Need to click inside Task Manager? Use Restart as Administrator from the tray menu.</p>
-						<p data-i18n="zh">速度曲线、滚轮频率、侧键开关与开机自启均实时生效并持久化到本地 JSON；操控管理员窗口时可从托盘一键提权重启。</p>
+						<h3><span data-i18n="en">Live settings, bilingual UI &amp; elevation</span><span data-i18n="zh">实时设置、双语切换与提权重启</span></h3>
+						<p data-i18n="en">Tune speed curves, scroll speed, side buttons, English/Chinese UI and Windows autostart in real time. Need to click inside Task Manager? Use Restart as Administrator from the tray menu.</p>
+						<p data-i18n="zh">光标速度、滚轮速度、侧键开关、中英界面与开机自启均实时生效；操控管理员窗口时可从托盘一键以管理员身份重启。</p>
 					</li>
 				</ul>
 			</div>
@@ -262,14 +262,14 @@
 							type="button"
 							class="screenshot-trigger"
 							data-lightbox-src="images/settings.png"
-							data-lightbox-caption-en="Settings dialog: adjust base speed, accelerated max speed, Ctrl fine speed, scroll interval and feedback toggles in real time."
-							data-lightbox-caption-zh="设置窗口：实时调节起步速度、最高加速、Ctrl 精调速度、滚轮间隔与状态反馈开关。"
+							data-lightbox-caption-en="Settings dialog: adjust base speed, max speed, Ctrl fine speed, scroll speed and feedback toggles in real time."
+							data-lightbox-caption-zh="设置窗口：实时调节起步速度、加速上限、Ctrl 精调速度、滚轮速度与状态反馈开关。"
 							aria-label="Enlarge settings dialog screenshot">
-							<img src="images/settings.png" alt="Simple Keyboard Mouse Hook settings dialog" width="690" height="851" loading="lazy" class="screenshot-img">
+							<img src="images/settings.png" alt="Simple Keyboard Mouse Hook settings dialog" width="672" height="914" loading="lazy" class="screenshot-img">
 						</button>
 						<figcaption>
-							<span data-i18n="en">Real-time cursor speed, scroll interval, feedback and autostart settings.</span>
-							<span data-i18n="zh">实时调节指针速度曲线、滚轮间隔、状态反馈与开机自启。</span>
+							<span data-i18n="en">Real-time cursor speed, scroll speed, feedback and autostart settings.</span>
+							<span data-i18n="zh">实时调节指针速度曲线、滚轮速度、状态反馈与开机自启。</span>
 						</figcaption>
 					</figure>
 
@@ -281,7 +281,7 @@
 							data-lightbox-caption-en="Modern dark rounded system tray context menu with emerald checkboxes, shortcut badge and vector icons."
 							data-lightbox-caption-zh="与暗色界面风格统一的现代圆角托盘右键菜单，含翠绿勾选框、快捷键徽章与矢量图标。"
 							aria-label="Enlarge tray context menu screenshot">
-							<img src="images/context-menu.png" alt="Simple Keyboard Mouse Hook dark rounded tray context menu" width="354" height="383" loading="lazy" class="screenshot-img hud-preview-img">
+							<img src="images/context-menu.png" alt="Simple Keyboard Mouse Hook dark rounded tray context menu" width="351" height="362" loading="lazy" class="screenshot-img hud-preview-img">
 						</button>
 						<figcaption>
 							<span data-i18n="en">Custom dark rounded tray menu with instant English / Chinese switching.</span>
@@ -372,8 +372,8 @@
 						<span data-i18n="zh"><strong>便携版</strong>内置完整 .NET 10 运行时，单个 <code>.exe</code> 免安装随拷随用。</span>
 					</li>
 					<li>
-						<span data-i18n="en"><strong>Windows SmartScreen</strong>: unsigned personal open-source binaries may trigger a first-run prompt; click <em>More info &rarr; Run anyway</em> and verify hashes via <code>SHA256SUMS.txt</code>.</span>
-						<span data-i18n="zh"><strong>Windows SmartScreen</strong>：个人开源软件未购买商业签名证书，首次运行点<em>更多信息 &rarr; 仍要运行</em>即可，可通过 <code>SHA256SUMS.txt</code> 校验哈希。</span>
+						<span data-i18n="en"><strong>Windows SmartScreen</strong>: unsigned personal open-source binaries may trigger a first-run prompt; click <strong>More info &rarr; Run anyway</strong> and verify hashes via <code>SHA256SUMS.txt</code>.</span>
+						<span data-i18n="zh"><strong>Windows SmartScreen</strong>：个人开源软件未购买商业签名证书，首次运行点击 <strong>更多信息 &rarr; 仍要运行</strong> 即可，并可通过 <code>SHA256SUMS.txt</code> 校验哈希。</span>
 					</li>
 				</ul>
 
@@ -404,7 +404,7 @@
 							<span data-i18n="zh">为什么无法在任务管理器或管理员终端里模拟点击？</span>
 						</summary>
 						<p data-i18n="en">Windows User Interface Privilege Isolation (UIPI) blocks standard processes from injecting input into elevated windows. Right-click the tray icon and choose <strong>Restart as Administrator</strong> when you need to control elevated apps.</p>
-						<p data-i18n="zh">这是 Windows 的 UIPI 安全隔离机制限制。需要操控管理员权限窗口时，右键托盘图标选择 <strong>Restart as Administrator</strong> 即可无缝提权重启。</p>
+						<p data-i18n="zh">这是 Windows 的 UIPI 安全隔离机制限制。需要操控管理员权限窗口时，右键托盘图标选择 <strong>以管理员身份重启</strong> 即可无缝提权。</p>
 					</details>
 					<details>
 						<summary>

@@ -15,15 +15,16 @@
 		<SolidColorBrush x:Key="ControlBgBrush" Color="#27272F"/>
 		<SolidColorBrush x:Key="ControlHoverBrush" Color="#32323D"/>
 		<SolidColorBrush x:Key="ControlPressBrush" Color="#3D3D4A"/>
+		<SolidColorBrush x:Key="RowHoverBrush" Color="#25252E"/>
 		<SolidColorBrush x:Key="LinkBrush" Color="#60A5FA"/>
 
-		<!-- 共享卡片容器 -->
+		<!-- 共享紧凑分组容器（桌面风 6px 圆角） -->
 		<Style x:Key="CardBorderStyle" TargetType="Border">
 			<Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
 			<Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
 			<Setter Property="BorderThickness" Value="1"/>
-			<Setter Property="CornerRadius" Value="10"/>
-			<Setter Property="Padding" Value="16,14"/>
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="14,10"/>
 		</Style>
 
 		<!-- 共享快捷键徽章 -->
@@ -31,8 +32,8 @@
 			<Setter Property="Background" Value="{StaticResource ControlBgBrush}"/>
 			<Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
 			<Setter Property="BorderThickness" Value="1"/>
-			<Setter Property="CornerRadius" Value="5"/>
-			<Setter Property="Padding" Value="8,3"/>
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="Padding" Value="8,2"/>
 			<Setter Property="HorizontalAlignment" Value="Left"/>
 			<Setter Property="VerticalAlignment" Value="Center"/>
 		</Style>
@@ -42,6 +43,7 @@
 			<Setter Property="FontSize" Value="12"/>
 			<Setter Property="FontWeight" Value="SemiBold"/>
 			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+			<Setter Property="TextWrapping" Value="NoWrap"/>
 		</Style>
 
 		<!-- 共享节标题 -->
@@ -49,7 +51,7 @@
 			<Setter Property="FontSize" Value="14"/>
 			<Setter Property="FontWeight" Value="SemiBold"/>
 			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-			<Setter Property="Margin" Value="0,0,0,10"/>
+			<Setter Property="Margin" Value="0,0,0,8"/>
 		</Style>
 
 		<!-- 共享次级按钮 -->
@@ -59,8 +61,9 @@
 			<Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
 			<Setter Property="BorderThickness" Value="1"/>
 			<Setter Property="FontSize" Value="14"/>
-			<Setter Property="Padding" Value="14,7"/>
+			<Setter Property="Padding" Value="12,6"/>
 			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="Button">
@@ -69,7 +72,7 @@
 							Background="{TemplateBinding Background}"
 							BorderBrush="{TemplateBinding BorderBrush}"
 							BorderThickness="{TemplateBinding BorderThickness}"
-							CornerRadius="6"
+							CornerRadius="4"
 							Padding="{TemplateBinding Padding}">
 							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
 						</Border>
@@ -79,6 +82,9 @@
 							</Trigger>
 							<Trigger Property="IsPressed" Value="True">
 								<Setter TargetName="BtnBorder" Property="Background" Value="{StaticResource ControlPressBrush}"/>
+							</Trigger>
+							<Trigger Property="IsKeyboardFocused" Value="True">
+								<Setter TargetName="BtnBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
 							</Trigger>
 						</ControlTemplate.Triggers>
 					</ControlTemplate>
@@ -91,14 +97,17 @@
 			<Setter Property="Background" Value="{StaticResource AccentBrush}"/>
 			<Setter Property="Foreground" Value="#09130D"/>
 			<Setter Property="FontWeight" Value="SemiBold"/>
-			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="Button">
 						<Border
 							x:Name="BtnBorder"
 							Background="{TemplateBinding Background}"
-							CornerRadius="6"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="4"
 							Padding="{TemplateBinding Padding}">
 							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
 						</Border>
@@ -109,47 +118,70 @@
 							<Trigger Property="IsPressed" Value="True">
 								<Setter TargetName="BtnBorder" Property="Background" Value="{StaticResource AccentPressBrush}"/>
 							</Trigger>
+							<Trigger Property="IsKeyboardFocused" Value="True">
+								<Setter TargetName="BtnBorder" Property="BorderBrush" Value="{StaticResource TextPrimaryBrush}"/>
+							</Trigger>
 						</ControlTemplate.Triggers>
 					</ControlTemplate>
 				</Setter.Value>
 			</Setter>
 		</Style>
 
-		<!-- 共享深色复选框 -->
+		<!-- 共享深色整行可点复选框 -->
 		<Style x:Key="ModernCheckBoxStyle" TargetType="CheckBox">
 			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
 			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Left"/>
 			<Setter Property="Cursor" Value="Hand"/>
-			<Setter Property="Margin" Value="0,4"/>
+			<Setter Property="Margin" Value="-4,1,-4,1"/>
+			<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="CheckBox">
-						<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
-							<Border
-								x:Name="Box"
-								Width="18"
-								Height="18"
-								Margin="0,0,10,0"
-								VerticalAlignment="Center"
-								Background="{StaticResource ControlBgBrush}"
-								BorderBrush="{StaticResource BorderSubtleBrush}"
-								BorderThickness="1"
-								CornerRadius="4">
-								<Path
-									x:Name="CheckMark"
-									Data="M 3.5,8.5 L 7,12 L 13.5,4.5"
-									Stroke="#09130D"
-									StrokeEndLineCap="Round"
-									StrokeLineJoin="Round"
-									StrokeStartLineCap="Round"
-									StrokeThickness="2"
-									Visibility="Collapsed"/>
-							</Border>
-							<ContentPresenter VerticalAlignment="Center"/>
-						</StackPanel>
+						<Border
+							x:Name="RowBorder"
+							Background="Transparent"
+							BorderBrush="Transparent"
+							BorderThickness="1"
+							CornerRadius="4"
+							Padding="4,4">
+							<Grid VerticalAlignment="Center">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto"/>
+									<ColumnDefinition Width="*"/>
+								</Grid.ColumnDefinitions>
+								<Border
+									x:Name="Box"
+									Grid.Column="0"
+									Width="16"
+									Height="16"
+									Margin="0,0,10,0"
+									VerticalAlignment="Center"
+									Background="{StaticResource ControlBgBrush}"
+									BorderBrush="{StaticResource BorderSubtleBrush}"
+									BorderThickness="1"
+									CornerRadius="3">
+									<Path
+										x:Name="CheckMark"
+										Data="M 3,7.5 L 6,10.5 L 11.5,4"
+										Stroke="#09130D"
+										StrokeEndLineCap="Round"
+										StrokeLineJoin="Round"
+										StrokeStartLineCap="Round"
+										StrokeThickness="2"
+										Visibility="Collapsed"/>
+								</Border>
+								<ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+							</Grid>
+						</Border>
 						<ControlTemplate.Triggers>
 							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="RowBorder" Property="Background" Value="{StaticResource RowHoverBrush}"/>
 								<Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+							</Trigger>
+							<Trigger Property="IsKeyboardFocused" Value="True">
+								<Setter TargetName="RowBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
 							</Trigger>
 							<Trigger Property="IsChecked" Value="True">
 								<Setter TargetName="Box" Property="Background" Value="{StaticResource AccentBrush}"/>
@@ -164,7 +196,7 @@
 
 		<!-- 共享深色圆角滑块（兼顾触屏热区） -->
 		<Style x:Key="ModernSliderStyle" TargetType="Slider">
-			<Setter Property="Height" Value="24"/>
+			<Setter Property="Height" Value="22"/>
 			<Setter Property="VerticalAlignment" Value="Center"/>
 			<Setter Property="IsMoveToPointEnabled" Value="True"/>
 			<Setter Property="Cursor" Value="Hand"/>
@@ -233,7 +265,7 @@
 
 		<!-- 共享暗色圆角托盘右键菜单 -->
 		<Style x:Key="TraySeparatorStyle" TargetType="Separator">
-			<Setter Property="Margin" Value="10,4"/>
+			<Setter Property="Margin" Value="8,4"/>
 			<Setter Property="Height" Value="1"/>
 			<Setter Property="Template">
 				<Setter.Value>
@@ -247,7 +279,7 @@
 		<Style x:Key="TrayMenuItemStyle" TargetType="MenuItem">
 			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
 			<Setter Property="FontSize" Value="14"/>
-			<Setter Property="Padding" Value="10,7"/>
+			<Setter Property="Padding" Value="10,6"/>
 			<Setter Property="Margin" Value="0,1"/>
 			<Setter Property="Cursor" Value="Hand"/>
 			<Setter Property="Template">
@@ -256,7 +288,7 @@
 						<Border
 							x:Name="ItemBorder"
 							Background="Transparent"
-							CornerRadius="6"
+							CornerRadius="4"
 							Padding="{TemplateBinding Padding}">
 							<Grid VerticalAlignment="Center">
 								<Grid.ColumnDefinitions>
@@ -274,7 +306,7 @@
 										Background="{StaticResource ControlBgBrush}"
 										BorderBrush="{StaticResource BorderSubtleBrush}"
 										BorderThickness="1"
-										CornerRadius="4"
+										CornerRadius="3"
 										Visibility="Collapsed">
 										<Path
 											x:Name="CheckMark"
@@ -304,7 +336,7 @@
 								<Border
 									x:Name="GestureBadge"
 									Grid.Column="2"
-									Margin="18,0,0,0"
+									Margin="16,0,0,0"
 									Padding="6,2"
 									VerticalAlignment="Center"
 									Background="{StaticResource ControlBgBrush}"
@@ -316,7 +348,8 @@
 										FontFamily="Consolas, Segoe UI"
 										FontSize="12"
 										Foreground="{StaticResource TextSecondaryBrush}"
-										Text="{TemplateBinding InputGestureText}"/>
+										Text="{TemplateBinding InputGestureText}"
+										TextWrapping="NoWrap"/>
 								</Border>
 							</Grid>
 						</Border>
@@ -352,18 +385,18 @@
 			<Setter Property="Background" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
 			<Setter Property="HasDropShadow" Value="False"/>
-			<Setter Property="MinWidth" Value="236"/>
+			<Setter Property="MinWidth" Value="232"/>
 			<Setter Property="SnapsToDevicePixels" Value="True"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="ContextMenu">
 						<Border
 							Margin="8"
-							Padding="6"
+							Padding="5"
 							Background="{StaticResource CardBgBrush}"
 							BorderBrush="#383846"
 							BorderThickness="1"
-							CornerRadius="10">
+							CornerRadius="8">
 							<Border.Effect>
 								<DropShadowEffect BlurRadius="14" Direction="270" Opacity="0.48" ShadowDepth="4" Color="#000000"/>
 							</Border.Effect>
@@ -379,15 +412,18 @@
 			<Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
 			<Setter Property="FontSize" Value="12"/>
 			<Setter Property="FontWeight" Value="SemiBold"/>
-			<Setter Property="Padding" Value="10,5"/>
+			<Setter Property="Padding" Value="10,4"/>
 			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="RadioButton">
 						<Border
 							x:Name="SegBorder"
 							Background="Transparent"
-							CornerRadius="5"
+							BorderBrush="Transparent"
+							BorderThickness="1"
+							CornerRadius="4"
 							Padding="{TemplateBinding Padding}">
 							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
 						</Border>
@@ -395,6 +431,9 @@
 							<Trigger Property="IsMouseOver" Value="True">
 								<Setter TargetName="SegBorder" Property="Background" Value="{StaticResource ControlHoverBrush}"/>
 								<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+							</Trigger>
+							<Trigger Property="IsKeyboardFocused" Value="True">
+								<Setter TargetName="SegBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
 							</Trigger>
 							<Trigger Property="IsChecked" Value="True">
 								<Setter TargetName="SegBorder" Property="Background" Value="{StaticResource AccentBrush}"/>

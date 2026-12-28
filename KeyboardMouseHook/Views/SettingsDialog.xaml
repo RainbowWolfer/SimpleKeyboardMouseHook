@@ -3,7 +3,7 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	Title="Settings - Simple Keyboard Mouse Hook"
-	Width="476"
+	Width="448"
 	Background="{StaticResource AppBgBrush}"
 	Foreground="{StaticResource TextPrimaryBrush}"
 	ResizeMode="NoResize"
@@ -11,27 +11,28 @@
 	SizeToContent="Height"
 	WindowStartupLocation="CenterScreen">
 
-	<StackPanel Margin="20,18">
+	<StackPanel Margin="16,14">
 		<!-- 速度与滚轮 -->
-		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
 			<StackPanel>
 				<TextBlock x:Name="SectionCursorText" Style="{StaticResource SectionTitleStyle}" Text="Cursor &amp; Scroll"/>
 
 				<!-- Base Speed -->
-				<Grid Margin="0,2,0,10">
+				<Grid Margin="0,0,0,6">
 					<Grid.RowDefinitions>
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
-					<DockPanel Margin="0,0,0,4">
-						<TextBlock x:Name="BaseSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Base Speed"/>
+					<DockPanel Margin="0,0,0,2">
+						<TextBlock x:Name="BaseSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Base Speed" TextWrapping="NoWrap"/>
 						<TextBlock
 							x:Name="BaseSpeedValueText"
 							DockPanel.Dock="Right"
 							HorizontalAlignment="Right"
 							FontFamily="Consolas, Segoe UI"
 							FontSize="12"
-							Foreground="{StaticResource TextSecondaryBrush}"/>
+							Foreground="{StaticResource TextSecondaryBrush}"
+							TextWrapping="NoWrap"/>
 					</DockPanel>
 					<Slider
 						x:Name="BaseSpeedSlider"
@@ -45,47 +46,49 @@
 				</Grid>
 
 				<!-- Max Speed -->
-				<Grid Margin="0,2,0,10">
+				<Grid Margin="0,0,0,6">
 					<Grid.RowDefinitions>
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
-					<DockPanel Margin="0,0,0,4">
-						<TextBlock x:Name="MaxSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Max Speed (Accelerated)"/>
+					<DockPanel Margin="0,0,0,2">
+						<TextBlock x:Name="MaxSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Max Speed" TextWrapping="NoWrap"/>
 						<TextBlock
 							x:Name="MaxSpeedValueText"
 							DockPanel.Dock="Right"
 							HorizontalAlignment="Right"
 							FontFamily="Consolas, Segoe UI"
 							FontSize="12"
-							Foreground="{StaticResource TextSecondaryBrush}"/>
+							Foreground="{StaticResource TextSecondaryBrush}"
+							TextWrapping="NoWrap"/>
 					</DockPanel>
 					<Slider
 						x:Name="MaxSpeedSlider"
 						Grid.Row="1"
 						IsSnapToTickEnabled="True"
 						Maximum="2400"
-						Minimum="200"
+						Minimum="60"
 						Style="{StaticResource ModernSliderStyle}"
 						TickFrequency="20"
 						ValueChanged="SettingControl_Changed"/>
 				</Grid>
 
 				<!-- Fine Speed -->
-				<Grid Margin="0,2,0,10">
+				<Grid Margin="0,0,0,6">
 					<Grid.RowDefinitions>
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
-					<DockPanel Margin="0,0,0,4">
-						<TextBlock x:Name="FineSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Fine Speed (Hold Ctrl)"/>
+					<DockPanel Margin="0,0,0,2">
+						<TextBlock x:Name="FineSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Fine Speed (Ctrl)" TextWrapping="NoWrap"/>
 						<TextBlock
 							x:Name="FineSpeedValueText"
 							DockPanel.Dock="Right"
 							HorizontalAlignment="Right"
 							FontFamily="Consolas, Segoe UI"
 							FontSize="12"
-							Foreground="{StaticResource TextSecondaryBrush}"/>
+							Foreground="{StaticResource TextSecondaryBrush}"
+							TextWrapping="NoWrap"/>
 					</DockPanel>
 					<Slider
 						x:Name="FineSpeedSlider"
@@ -98,48 +101,50 @@
 						ValueChanged="SettingControl_Changed"/>
 				</Grid>
 
-				<!-- Scroll Interval -->
-				<Grid Margin="0,2,0,0">
+				<!-- Scroll Speed（正向直觉：越右越快，底层映射 ScrollIntervalMs） -->
+				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="Auto"/>
 						<RowDefinition Height="Auto"/>
 					</Grid.RowDefinitions>
-					<DockPanel Margin="0,0,0,4">
-						<TextBlock x:Name="ScrollIntervalLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Scroll Interval (Lower = Faster)"/>
+					<DockPanel Margin="0,0,0,2">
+						<TextBlock x:Name="ScrollSpeedLabel" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Text="Scroll Speed" TextWrapping="NoWrap"/>
 						<TextBlock
-							x:Name="ScrollIntervalValueText"
+							x:Name="ScrollSpeedValueText"
 							DockPanel.Dock="Right"
 							HorizontalAlignment="Right"
 							FontFamily="Consolas, Segoe UI"
 							FontSize="12"
-							Foreground="{StaticResource TextSecondaryBrush}"/>
+							Foreground="{StaticResource TextSecondaryBrush}"
+							TextWrapping="NoWrap"/>
 					</DockPanel>
 					<Slider
-						x:Name="ScrollIntervalSlider"
+						x:Name="ScrollSpeedSlider"
 						Grid.Row="1"
 						IsSnapToTickEnabled="True"
-						Maximum="150"
-						Minimum="15"
+						Maximum="65"
+						Minimum="5"
 						Style="{StaticResource ModernSliderStyle}"
-						TickFrequency="5"
+						TickFrequency="1"
 						ValueChanged="SettingControl_Changed"/>
 				</Grid>
 			</StackPanel>
 		</Border>
 
 		<!-- 行为与反馈 -->
-		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+		<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
 			<StackPanel>
 				<TextBlock x:Name="SectionBehaviorText" Style="{StaticResource SectionTitleStyle}" Text="Behavior &amp; Feedback"/>
 
 				<!-- 界面语言分段选择 -->
-				<DockPanel Margin="0,0,0,10">
+				<DockPanel Margin="0,0,0,6">
 					<TextBlock
 						x:Name="LanguageLabel"
 						VerticalAlignment="Center"
 						FontSize="14"
 						Foreground="{StaticResource TextPrimaryBrush}"
-						Text="Language"/>
+						Text="Language"
+						TextWrapping="NoWrap"/>
 					<Border
 						DockPanel.Dock="Right"
 						HorizontalAlignment="Right"
@@ -147,28 +152,28 @@
 						Background="{StaticResource ControlBgBrush}"
 						BorderBrush="{StaticResource BorderSubtleBrush}"
 						BorderThickness="1"
-						CornerRadius="7">
+						CornerRadius="6">
 						<StackPanel Orientation="Horizontal">
 							<RadioButton
 								x:Name="LangSystemRadio"
 								GroupName="UiLanguage"
 								Style="{StaticResource SegmentRadioStyle}"
 								Checked="LanguageRadio_Checked">
-								<TextBlock x:Name="LangSystemText" Text="Follow System"/>
+								<TextBlock x:Name="LangSystemText" Text="Follow System" TextWrapping="NoWrap"/>
 							</RadioButton>
 							<RadioButton
 								x:Name="LangEnglishRadio"
 								GroupName="UiLanguage"
 								Style="{StaticResource SegmentRadioStyle}"
 								Checked="LanguageRadio_Checked">
-								<TextBlock x:Name="LangEnglishText" Text="English"/>
+								<TextBlock x:Name="LangEnglishText" Text="English" TextWrapping="NoWrap"/>
 							</RadioButton>
 							<RadioButton
 								x:Name="LangChineseRadio"
 								GroupName="UiLanguage"
 								Style="{StaticResource SegmentRadioStyle}"
 								Checked="LanguageRadio_Checked">
-								<TextBlock x:Name="LangChineseText" Text="简体中文"/>
+								<TextBlock x:Name="LangChineseText" Text="简体中文" TextWrapping="NoWrap"/>
 							</RadioButton>
 						</StackPanel>
 					</Border>
@@ -187,7 +192,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock x:Name="SideButtonsText" Text="Enable Q / E as Mouse Back / Forward"/>
+					<TextBlock x:Name="SideButtonsText" Text="Enable Q / E side buttons"/>
 				</CheckBox>
 
 				<CheckBox
@@ -195,7 +200,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock x:Name="DragLockText" Text="Enable F to toggle left-button drag lock"/>
+					<TextBlock x:Name="DragLockText" Text="Enable F drag lock"/>
 				</CheckBox>
 
 				<CheckBox
@@ -203,7 +208,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock x:Name="NaturalScrollText" Text="Natural scrolling (invert wheel direction)"/>
+					<TextBlock x:Name="NaturalScrollText" Text="Natural scrolling"/>
 				</CheckBox>
 
 				<CheckBox
@@ -211,7 +216,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock x:Name="PlaySoundText" Text="Play chime when toggling mode"/>
+					<TextBlock x:Name="PlaySoundText" Text="Play toggle chime"/>
 				</CheckBox>
 
 				<CheckBox
@@ -219,7 +224,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="SettingControl_Changed"
 					Unchecked="SettingControl_Changed">
-					<TextBlock x:Name="ShowHudText" Text="Show on-screen status pill when toggling"/>
+					<TextBlock x:Name="ShowHudText" Text="Show status pill on toggle"/>
 				</CheckBox>
 
 				<CheckBox
@@ -227,7 +232,7 @@
 					Style="{StaticResource ModernCheckBoxStyle}"
 					Checked="AutoStartCheck_Changed"
 					Unchecked="AutoStartCheck_Changed">
-					<TextBlock x:Name="AutoStartText" Text="Start automatically with Windows"/>
+					<TextBlock x:Name="AutoStartText" Text="Start with Windows"/>
 				</CheckBox>
 			</StackPanel>
 		</Border>
@@ -238,16 +243,16 @@
 				DockPanel.Dock="Left"
 				Style="{StaticResource SecondaryButtonStyle}"
 				Click="ResetDefaults_Click">
-				<TextBlock x:Name="ResetDefaultsText" Text="Reset Defaults"/>
+				<TextBlock x:Name="ResetDefaultsText" Text="Reset Defaults..." TextWrapping="NoWrap"/>
 			</Button>
 			<Button
 				DockPanel.Dock="Right"
 				HorizontalAlignment="Right"
-				MinWidth="96"
+				MinWidth="92"
 				IsCancel="True"
 				Style="{StaticResource PrimaryButtonStyle}"
 				Click="Close_Click">
-				<TextBlock x:Name="DoneButtonText" Text="Done"/>
+				<TextBlock x:Name="DoneButtonText" Text="Done" TextWrapping="NoWrap"/>
 			</Button>
 		</DockPanel>
 	</StackPanel>

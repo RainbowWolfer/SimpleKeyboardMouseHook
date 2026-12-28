@@ -1,6 +1,7 @@
 using KeyboardMouseHook.Core;
 using KeyboardMouseHook.Localization;
 using KeyboardMouseHook.Models;
+using KeyboardMouseHook.Views;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -90,5 +91,17 @@ public sealed class SettingsAndLocalizationTests {
 		} finally {
 			Loc.LanguageChanged -= Handler;
 		}
+	}
+
+	[TestMethod]
+	public void SettingsDialog_ScrollSpeedConversion_MapsMonotonicallyWithinBounds() {
+		Assert.AreEqual(5, SettingsDialog.IntervalMsToScrollStepsPerSecond(200));
+		Assert.AreEqual(65, SettingsDialog.IntervalMsToScrollStepsPerSecond(15));
+		Assert.AreEqual(200, SettingsDialog.ScrollStepsPerSecondToIntervalMs(5));
+		Assert.AreEqual(15, SettingsDialog.ScrollStepsPerSecondToIntervalMs(65));
+
+		int slowInterval = SettingsDialog.ScrollStepsPerSecondToIntervalMs(10);
+		int fastInterval = SettingsDialog.ScrollStepsPerSecondToIntervalMs(40);
+		Assert.IsGreaterThan(fastInterval, slowInterval);
 	}
 }
